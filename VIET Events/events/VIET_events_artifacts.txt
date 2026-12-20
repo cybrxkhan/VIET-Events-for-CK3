@@ -50,16 +50,17 @@ VIETmisc.5000 = {
 	type = character_event
 	title = VIETmisc.5000.t
 	desc = VIETmisc.5000.desc
-	theme = stewardship
-	override_background = { reference = council_chamber }
+	theme = merchant
 
 	left_portrait = {
 		character = scope:merchant
-		animation = personality_content
+		animation = merchant_box
+		camera = camera_event_center_pointing_right
 	}	
 	right_portrait = {
 		character = root
-		animation = personality_forgiving
+		animation = interested
+		camera = camera_event_very_right_far
 	}
 	artifact = { # To display the artifact in the event-window
 		target = scope:VIET_clutter_artifact
@@ -161,9 +162,11 @@ VIETmisc.5000 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+			ambitious = miniscule_stress_impact_loss
 			arrogant = miniscule_stress_impact_gain
-			lazy = miniscule_stress_impact_gain
+			lazy = minor_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
@@ -174,8 +177,9 @@ VIETmisc.5000 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
-			diligent = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_gain
+			greedy = minor_stress_impact_gain
 		}
 	}
 
@@ -188,6 +192,7 @@ VIETmisc.5001 = {
 	title = VIETmisc.5001.t
 	desc = VIETmisc.5001.desc
 	theme = friendly
+	override_background = relaxing_room
 	
 	left_portrait = {
 		character = root
@@ -285,7 +290,7 @@ VIETmisc.5001 = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
 		stress_impact = {
-			arbitrary = miniscule_stress_impact_gain
+			eccentric = miniscule_stress_impact_gain
 		}
 	}
 }
@@ -305,7 +310,7 @@ VIETmisc.5002 = {
 	}
 	right_portrait = {
 		character = scope:scholar
-		animation = personality_bold
+		animation = merchant_box
 	}
 	artifact = { # To display the artifact in the event-window
         target = scope:VIET_clutter_artifact
@@ -529,6 +534,9 @@ VIETmisc.5003 = {
 			}
 		}
 		custom_tooltip = VIET_artifact_limit_warning
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+		}
 		if = {
 			limit = {
 				has_game_rule = VIET_historical_context_on
@@ -541,9 +549,6 @@ VIETmisc.5003 = {
 		name = VIETmisc.5003.b		
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
-		}
-		stress_impact = {
-			diligent = miniscule_stress_impact_gain
 		}
 		if = {
 			limit = {
@@ -677,7 +682,7 @@ VIETmisc.5004 = {
 		name = VIETmisc.5004.a
 		VIET_medium_prestige_loss_effect = yes
 		scope:VIET_clutter_artifact = { set_owner = { target = root } }
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			paranoid = minor_stress_impact_gain
 			arrogant = miniscule_stress_impact_gain
 			callous = miniscule_stress_impact_gain
@@ -707,8 +712,8 @@ VIETmisc.5004 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
-			compassionate = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
 		}
 	}
 }
@@ -849,8 +854,11 @@ VIETmisc.5005 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			erudite = medium_stress_impact_gain
+			education_learning_3 = medium_stress_impact_gain
+			education_learning_4 = medium_stress_impact_gain
+			education_learning_5 = medium_stress_impact_gain
 		}
 	}
 }
@@ -947,8 +955,8 @@ VIETmisc.5006 = {
 			}
 		}
 		remove_short_term_gold = 40
-		stress_impact = {
-			temperate = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			temperate = minor_stress_impact_gain
 			humble = miniscule_stress_impact_gain
 		}
 		show_as_tooltip = {
@@ -966,8 +974,8 @@ VIETmisc.5006 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
-			arrogant = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
 			gluttonous = miniscule_stress_impact_gain
 		}
 	}
@@ -980,10 +988,11 @@ VIETmisc.5007 = {
 	title = VIETmisc.5007.t
 	desc = VIETmisc.5007.desc
 	theme = learning_scholarship_focus
+	override_background = gdp_artisan_street
 	
 	left_portrait = {
 		character = root
-		animation = personality_rational
+		animation = interested
 	}
 	artifact = { # To display the artifact in the event-window
         target = scope:VIET_clutter_artifact
@@ -1064,7 +1073,7 @@ VIETmisc.5007 = {
 			}
 		}
 		remove_short_term_gold = 30
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			humble = miniscule_stress_impact_gain
 		}
 		show_as_tooltip = {
@@ -1082,7 +1091,7 @@ VIETmisc.5007 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			arrogant = miniscule_stress_impact_gain
 		}
 	}
@@ -1101,13 +1110,13 @@ VIETmisc.5008 = {
 		character = root
 		animation = happiness
 	}
+	right_portrait = {
+		character = scope:noble
+		animation = merchant_box
+	}
 	artifact = { # To display the artifact in the event-window
 		target = scope:VIET_clutter_artifact
 		position = lower_center_portrait
-	}
-	right_portrait = {
-		character = scope:noble
-		animation = personality_compassionate
 	}
 	
 	weight_multiplier = {
@@ -1222,7 +1231,7 @@ VIETmisc.5008 = {
 				modifier = VIET_opinion_rejected_my_gift
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			greedy = miniscule_stress_impact_loss
 		}
 	}
@@ -1322,10 +1331,10 @@ VIETmisc.5009 = {
 			}
 		}
 		VIET_huge_prestige_loss_effect = yes
-		stress_impact = {
-			arrogant = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
 			paranoid = miniscule_stress_impact_gain
-			callous = miniscule_stress_impact_gain
+			callous = minor_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
@@ -1340,9 +1349,9 @@ VIETmisc.5009 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			compassionate = miniscule_stress_impact_gain
-			humble = miniscule_stress_impact_gain
+			humble = minor_stress_impact_gain
 		}
 	}
 }
@@ -1447,7 +1456,9 @@ VIETmisc.5010 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			paranoid = minor_stress_impact_loss
+			ambitious = minor_stress_impact_loss
 			honest = miniscule_stress_impact_gain
 			trusting = miniscule_stress_impact_gain
 			content = miniscule_stress_impact_gain
@@ -1460,7 +1471,7 @@ VIETmisc.5010 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			paranoid = minor_stress_impact_gain
 			deceitful = miniscule_stress_impact_gain
 		}
@@ -1567,9 +1578,9 @@ VIETmisc.5011 = {
 				}
 			}
 		}
-		stress_impact = {
-			humble = miniscule_stress_impact_gain
-			chaste = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+			lustful = minor_stress_impact_loss
 		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
@@ -1579,9 +1590,9 @@ VIETmisc.5011 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
-			arrogant = miniscule_stress_impact_gain
-			lustful = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_loss
+			chaste = minor_stress_impact_loss
 		}
 	}
 }
@@ -1598,7 +1609,8 @@ VIETmisc.5012 = {
 	
 	left_portrait = {
 		character = scope:merchant
-		animation = personality_greedy
+		animation = chess_certain_win
+		camera = camera_event_right_pointing_left
 	}
 	right_portrait = {
 		character = root
@@ -2306,8 +2318,9 @@ VIETmisc.5017 = {
 				}
 			}
 		}
-		stress_impact = {
-			temperate = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			temperate = minor_stress_impact_gain
+			arrogant = minor_stress_impact_loss
 		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
@@ -2317,8 +2330,9 @@ VIETmisc.5017 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			lazy = minor_stress_impact_gain
+			humble = minor_stress_impact_loss
 		}
 	}
 }
@@ -2332,6 +2346,7 @@ VIETmisc.5018 = {
 	title = VIETmisc.5018.t
 	desc = VIETmisc.5018.desc
 	theme = feast_activity
+	override_background = { reference = bp1_kitchen_western }
 	
 	right_portrait = {
 		character = root
@@ -2635,7 +2650,8 @@ VIETmisc.5020 = {
 			}
 		}
 		VIET_huge_prestige_loss_effect = yes
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			gregarious = miniscule_stress_impact_loss
 			paranoid = miniscule_stress_impact_gain
 			craven = minor_stress_impact_gain
 		}
@@ -2647,7 +2663,7 @@ VIETmisc.5020 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			brave = minor_stress_impact_gain
 		}
 	}
@@ -2661,7 +2677,7 @@ VIETmisc.5021 = {
 	type = character_event
 	title = VIETmisc.5021.t
 	desc = VIETmisc.5021.desc
-	theme = stewardship
+	theme = merchant
 	override_background = { reference = council_chamber }
 	
 	left_portrait = {
@@ -2670,7 +2686,7 @@ VIETmisc.5021 = {
 	}
 	right_portrait = {
 		character = scope:merchant
-		animation = personality_compassionate
+		animation = merchant_box
 	}
 	artifact = { # To display the artifact in the event-window
         target = scope:VIET_clutter_artifact
@@ -2765,7 +2781,8 @@ VIETmisc.5021 = {
 				modifier = VIET_opinion_gave_me_a_gift
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
 			paranoid = miniscule_stress_impact_gain
 			fickle = miniscule_stress_impact_gain
 		}
@@ -2784,8 +2801,9 @@ VIETmisc.5021 = {
 			}
 		}
 		VIET_huge_prestige_gain_effect = yes
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			greedy = minor_stress_impact_gain
+			lazy = minor_stress_impact_loss
 		}
 	}
 }
@@ -2885,8 +2903,9 @@ VIETmisc.5022 = {
 			}
 		}
 		VIET_huge_prestige_loss_effect = yes
-		stress_impact = {
-			arrogant = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_loss
+			arrogant = minor_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
@@ -2896,7 +2915,7 @@ VIETmisc.5022 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			brave = minor_stress_impact_gain
 		}
 	}
@@ -2997,8 +3016,9 @@ VIETmisc.5023 = {
 			}
 		}
 		VIET_huge_prestige_loss_effect = yes
-		stress_impact = {
-			arrogant = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			humble = minor_stress_impact_loss
+			arrogant = minor_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
@@ -3007,9 +3027,6 @@ VIETmisc.5023 = {
 		name = VIETmisc.5023.b
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
-		}
-		stress_impact = {
-			brave = minor_stress_impact_gain
 		}
 	}
 }
@@ -3033,7 +3050,7 @@ VIETmisc.5024 = {
 	}
 	right_portrait = {
 		character = scope:traveler
-		animation = survey
+		animation = storyteller
 	}
 	
 	weight_multiplier = {
@@ -3122,9 +3139,10 @@ VIETmisc.5024 = {
 				modifier = VIET_opinion_gave_me_a_gift
 			}
 		}
-		stress_impact = {
-			arrogant = miniscule_stress_impact_gain
-			lazy = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			lifestyle_traveler = minor_stress_impact_loss
+			diligent = minor_stress_impact_loss
+			lazy = minor_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
@@ -3141,8 +3159,9 @@ VIETmisc.5024 = {
 			}
 		}
 		VIET_huge_prestige_gain_effect = yes
-		stress_impact = {
-			diligent = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+			humble = minor_stress_impact_gain
 		}
 	}
 }
@@ -3244,8 +3263,10 @@ VIETmisc.5025 = {
 			}
 		}
 		VIET_huge_prestige_loss_effect = yes
-		stress_impact = {
-			arrogant = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+			humble = minor_stress_impact_loss
+			temperate = minor_stress_impact_loss
 			wrathful = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -3258,9 +3279,8 @@ VIETmisc.5025 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
-			humble = miniscule_stress_impact_gain
-			temperate = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			calm = minor_stress_impact_gain
 		}
 	}
 }
@@ -3360,10 +3380,13 @@ VIETmisc.5026 = {
 			}
 		}
 		VIET_huge_prestige_loss_effect = yes
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			arrogant = miniscule_stress_impact_gain
 			lazy = miniscule_stress_impact_gain
 			honest = miniscule_stress_impact_gain
+			paranoid = minor_stress_impact_loss
+			craven = minor_stress_impact_gain
+			diligent = minor_stress_impact_loss
 		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
@@ -3373,9 +3396,9 @@ VIETmisc.5026 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
-			deceitful = miniscule_stress_impact_gain
-			paranoid = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			deceitful = minor_stress_impact_gain
+			paranoid = minor_stress_impact_gain
 		}
 	}
 }
@@ -3484,7 +3507,7 @@ VIETmisc.5027 = {
 				target = root
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			arrogant = miniscule_stress_impact_gain
 			paranoid = miniscule_stress_impact_gain
 		}
@@ -3502,7 +3525,7 @@ VIETmisc.5027 = {
 			10 = { add_gold = 20 }
 			10 = { add_gold = 25 }
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			greedy = miniscule_stress_impact_loss
 		}
 	}
@@ -3612,7 +3635,7 @@ VIETmisc.5028 = {
 				target = root
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			arrogant = miniscule_stress_impact_gain
 			paranoid = miniscule_stress_impact_gain
 		}
@@ -3629,7 +3652,7 @@ VIETmisc.5028 = {
 			10 = { add_gold = 10 }
 			10 = { add_gold = 15 }
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			greedy = miniscule_stress_impact_loss
 		}
 	}
@@ -3735,7 +3758,8 @@ VIETmisc.5029 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			content = miniscule_stress_impact_loss
 			greedy = miniscule_stress_impact_gain
 			stubborn = miniscule_stress_impact_gain
 		}
@@ -3853,9 +3877,11 @@ VIETmisc.5030 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			lifestyle_traveler = minor_stress_impact_loss
+			diligent = minor_stress_impact_loss
 			arrogant = miniscule_stress_impact_gain
-			lazy = miniscule_stress_impact_gain
+			lazy = minor_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
@@ -3878,6 +3904,7 @@ VIETmisc.5031 = {
 	title = VIETmisc.5031.t
 	desc = VIETmisc.5031.desc
 	theme = martial
+	override_background = gdp_tannery
 	override_icon = { reference = "gfx/interface/icons/event_types/type_relation_friendly.dds" } 
 	
 	left_portrait = {
@@ -4185,7 +4212,7 @@ VIETmisc.5033 = {
 		}
 		VIET_huge_prestige_loss_effect = yes
 		stress_impact = {
-			paranoid = miniscule_stress_impact_gain
+			paranoid = minor_stress_impact_loss
 			arrogant = miniscule_stress_impact_gain
 			generous = miniscule_stress_impact_gain
 		}
@@ -4406,7 +4433,7 @@ VIETmisc.5035 = {
 			}
 		}
 		VIET_huge_prestige_loss_effect = yes
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = minor_stress_impact_gain
 			arrogant = miniscule_stress_impact_gain
 		}
@@ -4419,7 +4446,7 @@ VIETmisc.5035 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 			humble = miniscule_stress_impact_gain
 		}
@@ -4520,8 +4547,9 @@ VIETmisc.5036 = {
 				}
 			}
 		}
-		stress_impact = {
-			craven = miniscule_stress_impact_gain
+		stress_and_fulfillment_impact = {
+			craven = minor_stress_impact_gain
+			brave = minor_stress_impact_loss
 		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
@@ -4531,9 +4559,6 @@ VIETmisc.5036 = {
 		VIET_huge_prestige_gain_effect = yes
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
-		}
-		stress_impact = {
-			brave = miniscule_stress_impact_gain
 		}
 	}
 }
@@ -4630,7 +4655,9 @@ VIETmisc.5037 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			lifestyle_traveler = minor_stress_impact_loss
+			diligent = miniscule_stress_impact_loss
 			arrogant = miniscule_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
@@ -4642,7 +4669,7 @@ VIETmisc.5037 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 		}
 	}
@@ -4740,7 +4767,7 @@ VIETmisc.5038 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			arrogant = miniscule_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
@@ -4752,7 +4779,7 @@ VIETmisc.5038 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 		}
 	}
@@ -4852,7 +4879,8 @@ VIETmisc.5039 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			humble = miniscule_stress_impact_loss
 			arrogant = miniscule_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
@@ -4864,7 +4892,8 @@ VIETmisc.5039 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			arrogant = miniscule_stress_impact_loss
 			temperate = miniscule_stress_impact_gain
 		}
 	}
@@ -4970,7 +4999,7 @@ VIETmisc.5040 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			lazy = miniscule_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
@@ -4982,7 +5011,7 @@ VIETmisc.5040 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			diligent = miniscule_stress_impact_gain
 		}
 	}
@@ -5286,7 +5315,7 @@ VIETmisc.5042 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -5313,7 +5342,7 @@ VIETmisc.5042 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -5401,7 +5430,7 @@ VIETmisc.5042 = {
 				}
 			}	
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_gain
 			compassionate = miniscule_stress_impact_gain
 			honest = miniscule_stress_impact_gain
@@ -5442,7 +5471,7 @@ VIETmisc.5042 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_recipe_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 		}
 		ai_chance = {
@@ -5632,7 +5661,7 @@ VIETmisc.5043 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -5659,7 +5688,7 @@ VIETmisc.5043 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -5747,7 +5776,7 @@ VIETmisc.5043 = {
 				}
 			}	
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_gain
 			compassionate = miniscule_stress_impact_gain
 			honest = miniscule_stress_impact_gain
@@ -5788,7 +5817,7 @@ VIETmisc.5043 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_recipe_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 		}
 		ai_chance = {
@@ -5978,7 +6007,7 @@ VIETmisc.5044 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -6005,7 +6034,7 @@ VIETmisc.5044 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -6093,7 +6122,7 @@ VIETmisc.5044 = {
 				}
 			}	
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_gain
 			compassionate = miniscule_stress_impact_gain
 			honest = miniscule_stress_impact_gain
@@ -6134,7 +6163,7 @@ VIETmisc.5044 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_recipe_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 		}
 		ai_chance = {
@@ -6253,7 +6282,7 @@ VIETmisc.5045 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			chaste = medium_stress_impact_gain
 		}
 	}
@@ -6262,7 +6291,7 @@ VIETmisc.5045 = {
 		name = VIETmisc.5045.b
 		VIET_massive_piety_gain_effect = yes
 		destroy_artifact = scope:VIET_lusty_argonian_maid
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			chaste = medium_stress_impact_loss
 			lustful = medium_stress_impact_gain
 		}
@@ -6443,7 +6472,7 @@ VIETmisc.5046 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -6470,7 +6499,7 @@ VIETmisc.5046 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -6558,7 +6587,7 @@ VIETmisc.5046 = {
 				}
 			}	
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_gain
 			compassionate = miniscule_stress_impact_gain
 			honest = miniscule_stress_impact_gain
@@ -6599,7 +6628,7 @@ VIETmisc.5046 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_recipe_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 		}
 		ai_chance = {
@@ -6786,7 +6815,7 @@ VIETmisc.5047 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -6813,7 +6842,7 @@ VIETmisc.5047 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -6901,7 +6930,7 @@ VIETmisc.5047 = {
 				}
 			}	
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_gain
 			compassionate = miniscule_stress_impact_gain
 			honest = miniscule_stress_impact_gain
@@ -6942,7 +6971,7 @@ VIETmisc.5047 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_recipe_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 		}
 		ai_chance = {
@@ -7128,7 +7157,7 @@ VIETmisc.5048 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -7155,7 +7184,7 @@ VIETmisc.5048 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -7243,7 +7272,7 @@ VIETmisc.5048 = {
 				}
 			}	
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_gain
 			compassionate = miniscule_stress_impact_gain
 			honest = miniscule_stress_impact_gain
@@ -7284,7 +7313,7 @@ VIETmisc.5048 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_recipe_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 		}
 		ai_chance = {
@@ -7471,7 +7500,7 @@ VIETmisc.5049 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -7498,7 +7527,7 @@ VIETmisc.5049 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -7586,7 +7615,7 @@ VIETmisc.5049 = {
 				}
 			}	
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_gain
 			compassionate = miniscule_stress_impact_gain
 			honest = miniscule_stress_impact_gain
@@ -7627,7 +7656,7 @@ VIETmisc.5049 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_recipe_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 		}
 		ai_chance = {
@@ -7756,7 +7785,7 @@ VIETmisc.5050 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			arrogant = minor_stress_impact_gain
 			callous = miniscule_stress_impact_gain
 		}
@@ -7776,7 +7805,7 @@ VIETmisc.5050 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			humble = miniscule_stress_impact_gain
 			compassionate = miniscule_stress_impact_gain
 			temperate = miniscule_stress_impact_gain
@@ -7885,7 +7914,9 @@ VIETmisc.5051 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+			brave = miniscule_stress_impact_loss
 			lazy = minor_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
@@ -7902,7 +7933,8 @@ VIETmisc.5051 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
+			arrogant = miniscule_stress_impact_loss
 			athletic = minor_stress_impact_gain
 			gregarious = miniscule_stress_impact_gain
 		}
@@ -8019,7 +8051,7 @@ VIETmisc.5052 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			arrogant = minor_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
@@ -8030,7 +8062,7 @@ VIETmisc.5052 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			humble = miniscule_stress_impact_gain
 		}
 	}
@@ -8265,7 +8297,7 @@ VIETmisc.5054 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			greedy = miniscule_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
@@ -8276,7 +8308,7 @@ VIETmisc.5054 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			ambitious = miniscule_stress_impact_gain
 		}
 	}
@@ -8392,6 +8424,12 @@ VIETmisc.5055 = {
 				target = root
 			}
 		}
+		stress_and_fulfillment_impact = {
+			erudite = miniscule_stress_impact_loss
+			theologian = miniscule_stress_impact_loss
+			education_learning_3 = miniscule_stress_impact_loss
+			education_learning_4 = miniscule_stress_impact_loss
+		}
 		custom_tooltip = VIET_artifact_limit_warning
 	}
 	
@@ -8401,7 +8439,7 @@ VIETmisc.5055 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			erudite = miniscule_stress_impact_gain
 			theologian = miniscule_stress_impact_gain
 			education_learning_3 = miniscule_stress_impact_gain
@@ -8529,7 +8567,7 @@ VIETmisc.5056 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			paranoid = minor_stress_impact_gain
 			diligent = miniscule_stress_impact_gain
 			ambitious = miniscule_stress_impact_gain
@@ -8658,7 +8696,7 @@ VIETmisc.5057 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			diligent = miniscule_stress_impact_gain
 		}
 	}
@@ -8855,7 +8893,7 @@ VIETmisc.5058 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -8882,7 +8920,7 @@ VIETmisc.5058 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -8970,7 +9008,7 @@ VIETmisc.5058 = {
 				}
 			}	
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			zealous = miniscule_stress_impact_gain
 			compassionate = miniscule_stress_impact_gain
 			honest = miniscule_stress_impact_gain
@@ -9011,7 +9049,7 @@ VIETmisc.5058 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_recipe_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 		}
 		ai_chance = {
@@ -9174,7 +9212,7 @@ VIETmisc.5059 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			arrogant = miniscule_stress_impact_gain
 			ambitious = miniscule_stress_impact_gain
 		}
@@ -9324,7 +9362,7 @@ VIETmisc.5060 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			greedy = minor_stress_impact_gain
 		}
 		custom_tooltip = VIET_artifact_limit_warning
@@ -9599,7 +9637,7 @@ VIETmisc.5061 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -9613,7 +9651,7 @@ VIETmisc.5061 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_recipe_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 		}
 		ai_chance = {
@@ -9739,7 +9777,7 @@ VIETmisc.5062 = {
 			}
 		}
 		custom_tooltip = VIET_artifact_limit_warning
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			cynical = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -9751,7 +9789,7 @@ VIETmisc.5062 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_clutter_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			#zealous = miniscule_stress_impact_gain
 			paranoid = miniscule_stress_impact_gain
 			content = miniscule_stress_impact_gain
@@ -9942,7 +9980,7 @@ VIETmisc.5063 = {
 				}
 			}
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			greedy = miniscule_stress_impact_gain
 		}
@@ -9971,7 +10009,7 @@ VIETmisc.5063 = {
 			modifier = VIET_hired_skilled_peasant_cooks
 			years = 20
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			temperate = miniscule_stress_impact_gain
 			paranoid = miniscule_stress_impact_gain
 			shy = miniscule_stress_impact_gain
@@ -9999,7 +10037,7 @@ VIETmisc.5063 = {
 		hidden_effect = {
 			destroy_artifact = scope:VIET_recipe_artifact
 		}
-		stress_impact = {
+		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_gain
 		}
 		ai_chance = {

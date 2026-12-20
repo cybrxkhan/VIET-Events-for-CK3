@@ -160,26 +160,43 @@ namespace = VIETtest
 # Prestige and piety test
 VIETtest.0001 = {
 	type = character_event
-	title = VIETmisc.0001.t
-	desc = VIETmisc.0001.desc
+	title = VIETtest.0001.t
+	desc = VIETtest.0001.desc
 	theme = VIET_theme_tuscan_country
 	orphan = yes 
 	
 	left_portrait = root
-	#right_portrait = root
 	
-	on_trigger_fail = {
-		add_gold = 1000
-	}
-	
-	trigger = {
-		is_adult = yes
-		has_global_variable = VIET_is_active
+	option = {
+		name = VIETtest.0001.a
+		stress_and_fulfillment_impact = {
+			compassionate = miniscule_stress_impact_gain
+			arrogant = miniscule_stress_impact_gain
+		}
 	}
 	
 	option = {
-		name = VIETmisc.0001.a
-		add_stress = 1
+		name = VIETtest.0001.b
+		stress_and_fulfillment_impact = {
+			compassionate = miniscule_stress_impact_loss
+			arrogant = miniscule_stress_impact_loss
+		}
+	}
+	
+	option = {
+		name = VIETtest.0001.c
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+			arrogant = minor_stress_impact_gain
+		}
+	}
+	
+	option = {
+		name = VIETtest.0001.d
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_loss
+			arrogant = minor_stress_impact_loss
+		}
 	}
 }
 

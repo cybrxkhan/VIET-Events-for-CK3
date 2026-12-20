@@ -241,6 +241,8 @@ artifact_VIET_tofu_recipe_modifier_4 = {
 
 artifact_VIET_abacus_modifier = {
 	stewardship = 1
+	trade_expertise_growth_mult = 0.05
+	trade_capacity_mult = 0.03
 	monthly_stewardship_lifestyle_xp_gain_mult = 0.04
 	monthly_learning_lifestyle_xp_gain_mult = 0.02
 }
@@ -258,10 +260,13 @@ artifact_VIET_magnifying_glass_modifier = {
 
 artifact_VIET_hourglass_modifier = {
 	stewardship = 1
+	intrigue = 1
+	stress_gain_mult = -0.05
 }
 
 artifact_VIET_nutcracker_modifier = {
 	monthly_prestige = 0.1
+	stress_loss_mult = 0.1
 }
 
 artifact_VIET_star_chart_modifier = {
@@ -273,14 +278,17 @@ artifact_VIET_star_chart_modifier = {
 artifact_VIET_silverware_set_modifier = {
 	monthly_prestige = 0.15
 	monthly_court_grandeur_change_add = 0.1
+	courtly_opinion = 5
 }
 
 artifact_VIET_exotic_quill_pen_modifier = {
 	monthly_prestige = 0.12
+	trade_competitiveness_mult = 0.05
 }
 
 artifact_VIET_beautiful_pitcher_modifier = {
 	monthly_prestige = 0.12
+	courtly_opinion = 5
 }
 
 artifact_VIET_basic_pitcher_modifier = {
@@ -290,6 +298,7 @@ artifact_VIET_basic_pitcher_modifier = {
 
 artifact_VIET_secure_chest_modifier = {
 	intrigue = 1
+	trade_competitiveness_mult = 0.1
 	enemy_hostile_scheme_success_chance_add = -10
 	owned_hostile_scheme_success_chance_add = 3
 }
@@ -349,6 +358,7 @@ artifact_VIET_prehistoric_bone_flute_modifier = {
 
 artifact_VIET_weighing_scales_modifier = {
 	stewardship = 1
+	trade_competitiveness_mult = 0.05
 	enemy_hostile_scheme_success_chance_add = -5
 }
 
@@ -359,11 +369,13 @@ artifact_VIET_common_hammer_modifier = {
 artifact_VIET_trusty_shovel_modifier = {
 	intrigue = 1
 	owned_hostile_scheme_success_chance_add = 3
+	trade_capacity_mult = 0.03
 }
 
 artifact_VIET_leather_knapsack_modifier = {
 	intrigue = 1
 	character_travel_safety = 2
+	trade_capacity_mult = 0.06
 }
 
 artifact_VIET_wooden_bowl_modifier = {
@@ -372,6 +384,7 @@ artifact_VIET_wooden_bowl_modifier = {
 
 artifact_VIET_reliable_lockpick_modifier = {
 	intrigue = 1
+	trade_competitiveness_mult = 0.1
 	owned_hostile_scheme_success_chance_add = 3
 	enemy_hostile_scheme_phase_duration_add = miniscule_scheme_phase_duration_malus_value
 }
@@ -398,6 +411,7 @@ artifact_VIET_rugged_walking_stick_modifier = {
 }
 
 artifact_VIET_simple_gloves_modifier = {
+	negate_prowess_penalty_add = 1
 	monthly_prestige = 0.06	
 }
 
@@ -447,7 +461,8 @@ artifact_VIET_decorated_broom_modifier = {
 
 artifact_VIET_traveling_inkwell_modifier = {
 	negate_diplomacy_penalty_add = 1
-	monthly_lifestyle_xp_gain_mult = 0.03	
+	monthly_lifestyle_xp_gain_mult = 0.03
+	trade_expertise_growth_mult = 0.1
 }
 
 artifact_VIET_ancient_coin_modifier = {
@@ -560,4 +575,5 @@ artifact_VIET_lucky_horseshoe_modifier = {
 	negate_health_penalty_add = 0.1
 	negate_intrigue_penalty_add = 1
 	advantage = 2
+	trade_competitiveness_mult = 0.02
 }
