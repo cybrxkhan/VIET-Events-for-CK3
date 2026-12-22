@@ -29,6 +29,7 @@
 # 0417-0420 	Byzantine and Turkish
 # 0421-0425 	Generic
 # 0426-0428 	Generic
+# 0429-0441 	Merchant
 # 
 ############################################################################################################################
 
@@ -3664,3 +3665,1416 @@ VIETmisc.0428 = {
 
 
 
+##################################################################
+# 0429-0441 Merchant
+##################################################################
+
+# People think your merchant's mark is tacky
+VIETmisc.0429 = {
+	type = character_event
+	title = VIETmisc.0429.t
+	desc = VIETmisc.0429.desc
+	theme = merchant
+
+
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	right_portrait = {
+		character = scope:associate
+		animation = nervous
+	}
+
+	trigger = {
+		has_game_rule = VIET_normal_universe_events
+		# Only for merchants
+		government_has_flag = government_is_merchant
+		any_courtier = {
+			is_available_ai_adult = yes
+		}
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.2
+			has_trait = lazy
+		}
+		modifier = {
+			add = -0.2
+			has_trait = diligent
+		}
+		modifier = {
+			add = 0.2
+			has_trait = fickle
+		}
+		modifier = {
+			add = -0.2
+			has_trait = stubborn
+		}
+		modifier = {
+			add = 0.2
+			has_trait = honest
+		}
+		modifier = {
+			add = -0.2
+			has_trait = deceitful
+		}
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = {
+				is_available_ai_adult = yes
+			}
+			save_scope_as = associate
+		}
+	}
+
+	option = { # Rebrand with a better merchant's mark
+		name = VIETmisc.0429.a
+		trigger = {
+			OR = {
+				gold >= 40
+				is_ai = no
+			}
+		}
+		remove_short_term_gold = 40
+		house = {
+			add_unity_value = {
+				value = minor_unity_loss
+				character = root
+				desc = VIETmisc.0429.a.unity_loss.desc
+			}
+		}
+		duel = {
+			skills = { diplomacy stewardship }
+			value = decent_skill_rating
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 1.5
+				}
+				min = 5
+				desc = VIETmisc.0429.a.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = VIETmisc.0429.a.success
+					left_icon = root
+					VIET_huge_prestige_gain_effect = yes
+					add_character_modifier = {
+						modifier = VIET_successful_rebranding_modifier
+						years = 10
+					}
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -1.5
+				}
+				min = 5
+				desc = VIETmisc.0429.a.neutral
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					title = VIETmisc.0429.a.neutral
+					left_icon = root
+				}
+			}
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -1.5
+				}
+					min = 5
+				desc = VIETmisc.0429.a.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = VIETmisc.0429.a.failure
+					left_icon = root
+					VIET_huge_prestige_loss_effect = yes
+					add_character_modifier = {
+						modifier = VIET_failed_rebranding_modifier
+						years = 10
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_gain
+			stubborn = medium_stress_impact_gain
+			fickle = minor_stress_impact_loss
+			ambitious = minor_stress_impact_loss
+		}
+	}
+
+	option = { # Take pride in our identity
+		name = VIETmisc.0429.b
+		dynasty ?= {
+			add_dynasty_prestige = minor_dynasty_prestige_gain
+		}
+		house = {
+			add_unity_value = {
+				value = minor_unity_gain
+				character = root
+				desc = VIETmisc.0429.b.unity_gain.desc
+			}
+		}
+		stress_and_fulfillment_impact = {
+			shy = miniscule_stress_impact_gain
+			craven = miniscule_stress_impact_gain
+			callous = minor_stress_impact_loss
+			stubborn = medium_stress_impact_loss
+		}
+	}
+
+	option = { # Business depends on actions not fancy signs
+		name = VIETmisc.0429.c
+		add_character_modifier = {
+			modifier = VIET_values_substance_over_style_in_business
+			years = 10
+		}
+		stress_and_fulfillment_impact = {
+			content = minor_stress_impact_loss
+			humble = miniscule_stress_impact_loss
+			diligent = minor_stress_impact_loss
+		}
+	}
+}
+
+# Supposedly your merchant's mark is religiously lucky
+VIETmisc.0430 = {
+	type = character_event
+	title = VIETmisc.0430.t
+	desc = VIETmisc.0430.desc
+	theme = faith
+	override_background = gdp_artisan_street
+
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+
+	trigger = {
+		has_game_rule = VIET_normal_universe_events
+		# Only for merchants
+		government_has_flag = government_is_merchant
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.2
+			has_trait = zealous
+		}
+		modifier = {
+			add = -0.2
+			has_trait = cynical
+		}
+		modifier = {
+			add = 0.2
+			has_trait = diligent
+		}
+		modifier = {
+			add = -0.2
+			has_trait = lazy
+		}
+		modifier = {
+			add = 0.2
+			has_trait = compassionate
+		}
+		modifier = {
+			add = -0.2
+			has_trait = callous
+		}
+	}
+
+	immediate = {
+		add_character_modifier = {
+			modifier = VIET_blessed_merchants_mark
+			years = 25
+		}		
+	}
+
+	option = { # God approves of this business
+		name = VIETmisc.0430.a
+		VIET_huge_piety_gain_effect = yes
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_loss
+		}
+	}
+
+	option = { # This makes me happy
+		name = VIETmisc.0430.b
+		stress_and_fulfillment_impact = {
+			base = minor_stress_impact_loss
+			compassionate = minor_stress_impact_loss
+			callous = minor_stress_impact_gain
+			humble = minor_stress_impact_loss
+		}
+	}
+
+	option = { # I'm skeptical
+		name = VIETmisc.0430.c
+		add_character_modifier = {
+			modifier = VIET_skeptical_ruler
+			years = 10
+		}
+		stress_and_fulfillment_impact = {
+			cynical = minor_stress_impact_loss
+			zealous = minor_stress_impact_gain
+		}
+	}
+}
+
+# Dream of coins flying around
+VIETmisc.0431 = {
+	type = character_event
+	title = VIETmisc.0431.t
+	desc = VIETmisc.0431.desc
+	theme = VIET_theme_nightmare
+	override_effect_2d = { reference = flies }
+
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+
+	trigger = {
+		# Only for merchants
+		government_has_flag = government_is_merchant
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.2
+			has_trait = craven
+		}
+		modifier = {
+			add = -0.2
+			has_trait = brave
+		}
+		modifier = {
+			add = 0.2
+			has_trait = paranoid
+		}
+		modifier = {
+			add = -0.2
+			has_trait = trusting
+		}
+		modifier = {
+			add = 0.2
+			has_trait = greedy
+		}
+		modifier = {
+			add = -0.2
+			has_trait = generous
+		}
+	}
+
+	immediate = {
+		play_music_cue = mx_cue_stress
+		stress_impact = {
+			base = miniscule_stress_impact_gain
+			greedy = minor_stress_impact_gain
+		}
+	}
+
+	option = { # Be careful with money
+		name = VIETmisc.0431.a
+		add_character_modifier = {
+			modifier = VIET_careful_with_money
+			years = 10
+		}
+		stress_and_fulfillment_impact = {
+			fickle = minor_stress_impact_loss
+			stubborn = minor_stress_impact_gain
+			craven = minor_stress_impact_loss
+			brave = minor_stress_impact_gain
+		}
+	}
+
+	option = { # Pray
+		name = VIETmisc.0431.b
+		VIET_large_piety_gain_effect = yes
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_loss
+			cynical = minor_stress_impact_gain
+		}
+	}
+
+	option = { # That was weird
+		name = VIETmisc.0431.c
+		VIET_large_prestige_gain_effect = yes
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_loss
+			cynical = minor_stress_impact_gain
+		}
+	}
+}
+
+# Warehouses catch on fire
+VIETmisc.0432 = {
+	type = character_event
+	title = VIETmisc.0432.t
+	desc = VIETmisc.0432.desc
+	theme = disaster
+	override_background = gdp_artisan_street
+	override_effect_2d = { reference = smoke }
+
+	left_portrait = {
+		character = root
+		animation = mental_anguish
+	}
+	lower_right_portrait = {
+		character = scope:patron
+	}
+
+	trigger = {
+		# Only for merchants
+		government_has_flag = government_is_merchant
+		OR = {
+			exists = suzerain
+			exists = domicile.domicile_location.county.holder
+		}
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.2
+			has_trait = lazy
+		}
+		modifier = {
+			add = -0.2
+			has_trait = diligent
+		}
+		modifier = {
+			add = 0.2
+			has_trait = trusting
+		}
+		modifier = {
+			add = -0.2
+			has_trait = paranoid
+		}
+		modifier = {
+			add = 0.2
+			has_trait = impatient
+		}
+		modifier = {
+			add = -0.2
+			has_trait = patient
+		}
+	}
+
+	immediate = {
+		play_music_cue = mx_cue_stress
+		remove_short_term_gold = { VIET_money_loss_event_value_min VIET_money_loss_event_value_max }
+		# If you have a suzerain or the county has someone you can ask for money from, save them
+		if = {
+			limit = {
+				exists = suzerain
+			}
+			suzerain = {
+				save_scope_as = patron
+			}
+		}
+		else_if = {
+			limit = {
+				exists = domicile.domicile_location.county.holder
+			}
+			domicile.domicile_location.county.holder = {
+				save_scope_as = patron
+			}
+		}
+	}
+
+	option = { # Beg for help
+		name = VIETmisc.0432.a
+		scope:patron = {
+			add_opinion = {
+				target = root
+				modifier = annoyed_opinion
+				opinion = -10
+			}
+		}
+		duel = {
+			skills = { diplomacy stewardship }
+			target = scope:patron
+			50 = { # Failure
+				desc = VIETmisc.0432.a.failure
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -0.7
+					min = -49
+				}
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					left_icon = ROOT
+					title = VIETmisc.0432.a.failure
+					VIET_huge_prestige_loss_effect = yes
+				}
+			}
+			50 = { # Success
+				desc = VIETmisc.0432.a.success
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 0.7
+					min = -49
+				}
+				send_interface_toast = {
+					type = event_toast_effect_good
+					left_icon = ROOT
+					title = VIETmisc.0432.a.success
+					VIET_huge_prestige_gain_effect = yes
+					scope:patron = {
+						pay_short_term_gold = {
+							target = root
+							gold = VIET_money_loss_event_value_min
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			shy = minor_stress_impact_gain
+			craven = minor_stress_impact_gain
+		}
+	}
+
+	option = { # Pray
+		name = VIETmisc.0432.b
+		stress_impact = {
+			base = minor_stress_impact_gain
+			greedy = medium_stress_impact_gain
+			ambitious = minor_stress_impact_gain
+			diligent = minor_stress_impact_gain
+		}
+	}
+}
+
+# Laborers threaten to quit if you don't raise their wages
+VIETmisc.0433 = {
+	type = character_event
+	title = VIETmisc.0433.t
+	desc = VIETmisc.0433.desc
+	theme = unfriendly
+	override_background = gdp_artisan_street
+
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+
+	trigger = {
+		# Only for merchants
+		government_has_flag = government_is_merchant
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.2
+			has_trait = greedy
+		}
+		modifier = {
+			add = -0.2
+			has_trait = generous
+		}
+		modifier = {
+			add = 0.2
+			has_trait = callous
+		}
+		modifier = {
+			add = -0.2
+			has_trait = compassionate
+		}
+		modifier = {
+			add = 0.2
+			has_trait = arbitrary
+		}
+		modifier = {
+			add = -0.2
+			has_trait = just
+		}
+	}
+
+	immediate = {
+		play_music_cue = mx_cue_stress
+	}
+
+	option = { # Screw them
+		name = VIETmisc.0433.a
+		add_character_modifier = {
+			modifier = VIET_laborers_quit
+			years = 10
+		}
+		house ?= {
+			add_unity_value = {
+				value = medium_unity_loss
+				character = root
+				desc = VIETmisc.0433.a.unity_loss.desc
+			}
+		}
+		stress_and_fulfillment_impact = {
+			compassionate = minor_stress_impact_gain
+			humble = minor_stress_impact_gain
+			forgiving = miniscule_stress_impact_gain
+			calm = miniscule_stress_impact_gain
+		}
+	}
+
+	option = { # Negotiate
+		name = VIETmisc.0432.b
+		duel = {
+			skill = diplomacy
+			value = decent_skill_rating
+			# Laborers agree to stay
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = 1.5
+				}
+				min = 5
+				desc = VIETmisc.0432.b.success
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = VIETmisc.0432.b.success
+					left_icon = root
+					VIET_huge_prestige_gain_effect = yes
+					add_character_modifier = {
+						modifier = VIET_successful_labor_negotiation_modifier
+						years = 10
+					}
+					house ?= {
+						add_unity_value = {
+							value = medium_unity_gain
+							character = root
+							desc = VIETmisc.0433.c.unity_gain.desc
+						}
+					}
+				}
+			}
+			# Laborers don't agree with you
+			50 = {
+				compare_modifier = {
+					value = scope:duel_value
+					multiplier = -1.5
+				}
+				min = 5
+				desc = VIETmisc.0432.b.failure
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = VIETmisc.0432.b.failure
+					left_icon = root
+					VIET_huge_prestige_loss_effect = yes
+					add_character_modifier = {
+						modifier = VIET_failed_labor_negotiation_modifier
+						years = 10
+					}
+					house ?= {
+						add_unity_value = {
+							value = medium_unity_loss
+							character = root
+							desc = VIETmisc.0433.a.unity_loss.desc
+						}
+					}
+				}
+			}
+		}
+		stress_and_fulfillment_impact = {
+			shy = medium_stress_impact_gain
+			craven = minor_stress_impact_gain
+			arrogant = minor_stress_impact_gain
+		}
+	}
+
+	option = { # Raise their wages
+		name = VIETmisc.0432.c
+		add_character_modifier = {
+			modifier = VIET_raised_laborers_wages_modifier
+			years = 10
+		}
+		house ?= {
+			add_unity_value = {
+				value = medium_unity_gain
+				character = root
+				desc = VIETmisc.0433.c.unity_gain.desc
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			callous = minor_stress_impact_gain
+			compassionate = minor_stress_impact_loss
+			generous = medium_stress_impact_loss
+		}
+	}
+}
+
+# Associate leaks business secrets at a tavern
+VIETmisc.0434 = {
+	type = character_event
+	title = VIETmisc.0434.t
+	desc = VIETmisc.0434.desc
+	theme = merchant
+	override_background = { reference = tavern }
+
+
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+
+	right_portrait = {
+		character = scope:associate
+		animation = beg
+	}
+
+	trigger = {
+		# Only for merchants
+		government_has_flag = government_is_merchant
+		any_courtier = {
+			is_available_ai_adult = yes
+			OR = {
+				has_trait = lazy
+				has_trait = eccentric
+				has_trait = trusting
+				has_trait = impatient
+				has_trait = honest
+				has_trait = gregarious
+			}
+			NOR = {
+				has_trait = shy
+				has_trait = paranoid
+				has_trait = diligent
+			}
+		}
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.2
+			has_trait = lazy
+		}
+		modifier = {
+			add = -0.2
+			has_trait = diligent
+		}
+		modifier = {
+			add = 0.2
+			has_trait = fickle
+		}
+		modifier = {
+			add = -0.2
+			has_trait = stubborn
+		}
+		modifier = {
+			add = 0.2
+			has_trait = honest
+		}
+		modifier = {
+			add = -0.2
+			has_trait = deceitful
+		}
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = {
+				is_available_ai_adult = yes
+				OR = {
+					has_trait = lazy
+					has_trait = eccentric
+					has_trait = trusting
+					has_trait = impatient
+					has_trait = honest
+					has_trait = gregarious
+				}
+				NOR = {
+					has_trait = shy
+					has_trait = paranoid
+					has_trait = diligent
+				}
+			}
+			save_scope_as = associate
+		}
+	}
+
+	option = { # You no longer work for me!
+		name = VIETmisc.0434.a
+		trigger = {
+			is_ai = no
+			# You shouldn't be expelling people close to you
+			scope:associate = {
+				NOR = {
+					is_landed = yes
+					is_spouse_of = root
+					is_close_family_of = root
+					has_trait = adopted_no_inheritance
+					house ?= root.house
+				}				
+			}
+		}
+		VIET_massive_prestige_gain_effect = yes
+		progress_towards_rival_effect = {
+			REASON = rival_VIET_fired_from_company
+			CHARACTER = scope:associate
+		}
+		scope:associate = {
+			banish = yes
+			add_opinion = {
+				target = root
+				modifier = upset_opinion
+				opinion = -30
+			}
+		}
+		house = {
+			add_unity_value = {
+				value = major_unity_loss
+				character = root
+				desc = VIETmisc.0434.a.unity_loss.desc
+			}
+		}
+		stress_and_fulfillment_impact = {
+			forgiving = minor_stress_impact_gain
+			calm = minor_stress_impact_gain
+			trusting = minor_stress_impact_gain
+			paranoid = minor_stress_impact_loss
+			wrathful = minor_stress_impact_loss
+		}
+	}
+
+	option = { # You can't go there again
+		name = VIETmisc.0434.b
+		if = {
+			limit = {
+				rite = {
+					OR = {
+						trait_is_virtue_rite = chaste
+						trait_is_sin_rite = lustful
+						trait_is_virtue_rite = temperate
+						trait_is_sin_rite = gluttonous
+						trait_is_virtue_rite = paranoid
+						trait_is_sin_rite = drunkard
+					}
+				}
+			}
+			VIET_huge_piety_gain_effect = yes
+		}
+		else = {
+			VIET_huge_prestige_gain_effect = yes
+		}
+		house = {
+			add_unity_value = {
+				value = minor_unity_loss
+				character = root
+				desc = VIETmisc.0434.a.unity_loss.desc
+			}
+		}
+		scope:associate = {
+			add_character_modifier = {
+				modifier = VIET_forbidden_from_going_to_taverns
+				years = 10
+			}
+			add_opinion = {
+				target = root 
+				modifier = frustrated_opinion
+				opinion = -10
+			}			
+		}
+		stress_and_fulfillment_impact = {
+			content = minor_stress_impact_gain
+			trusting = minor_stress_impact_gain
+			paranoid = minor_stress_impact_loss
+		}
+	}
+
+	option = { # It's cool
+		name = VIETmisc.0434.c
+		house = {
+			add_unity_value = {
+				value = minor_unity_gain
+				character = root
+				desc = VIETmisc.0434.a.unity_gain.desc
+			}
+		}
+		progress_towards_friend_effect = {
+			CHARACTER = scope:associate
+			REASON = friend_VIET_forgave_me_for_a_mistake
+			OPINION = 0
+		}
+		scope:associate = {
+			add_opinion = {
+				target = root 
+				modifier = relieved_opinion
+				opinion = 15
+			}			
+		}
+		stress_and_fulfillment_impact = {
+			trusting = minor_stress_impact_loss
+			forgiving = minor_stress_impact_loss
+			paranoid = minor_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+			greedy = minor_stress_impact_gain
+		}
+	}
+}
+
+# Associate proposes you change your company's standard makeup style
+VIETmisc.0435 = {
+	type = character_event
+	title = VIETmisc.0435.t
+	desc = VIETmisc.0435.desc
+	theme = merchant
+
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+
+	right_portrait = {
+		character = scope:associate
+		animation = storyteller
+	}
+
+	trigger = {
+		# Only for merchants
+		government_has_flag = government_is_merchant
+		any_courtier = {
+			is_available_ai_adult = yes
+			diplomacy >= mediocre_skill_rating # Should be someone who understands this stuff
+			NOR = {
+				has_trait = shy
+				has_trait = lazy
+				has_trait = content
+			}
+		}
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.2
+			has_trait = gregarious
+		}
+		modifier = {
+			add = -0.2
+			has_trait = shy
+		}
+		modifier = {
+			add = 0.2
+			has_trait = content
+		}
+		modifier = {
+			add = -0.2
+			has_trait = ambitious
+		}
+		modifier = {
+			add = 0.2
+			has_trait = lazy
+		}
+		modifier = {
+			add = -0.2
+			has_trait = diligent
+		}
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = {
+				is_available_ai_adult = yes
+				diplomacy >= mediocre_skill_rating # Should be someone who understands this stuff
+				NOR = {
+					has_trait = shy
+					has_trait = lazy
+					has_trait = content
+				}
+			}
+			save_scope_as = associate
+		}
+	}
+
+	option = { # I actually had a similar idea
+		name = VIETmisc.0435.a
+		trigger = {
+			diplomacy >= high_skill_rating
+			OR = {
+				gold >= 60
+				is_ai = no
+			}
+		}
+		skill = diplomacy
+		show_as_unavailable = {
+			diplomacy < high_skill_rating
+		}
+		remove_short_term_gold = 60
+		progress_towards_friend_effect = {
+			REASON = friend_VIET_brainstorming_session
+			CHARACTER = scope:associate
+			OPINION = default_friend_opinion
+		}
+		scope:associate = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 20
+			}
+		}
+		house = {
+			add_house_modifier = {
+				modifier = VIET_very_beautiful_company
+				years = 10
+			}
+		}
+		stress_and_fulfillment_impact = {
+			gregarious = medium_stress_impact_loss
+			ambitious = medium_stress_impact_loss
+		}
+	}
+
+	option = { # Let's do it
+		name = VIETmisc.0435.b
+		trigger = {
+			OR = {
+				gold >= 30
+				is_ai = no
+			}
+		}
+		remove_short_term_gold = 30
+		house = {
+			add_house_modifier = {
+				modifier = VIET_beautiful_company
+				years = 10
+			}
+		}
+		stress_and_fulfillment_impact = {
+			gregarious = minor_stress_impact_loss
+			ambitious = minor_stress_impact_loss
+		}
+	}
+
+	option = { # I'm not so sure
+		name = VIETmisc.0435.c
+		VIET_medium_prestige_gain_effect = yes
+		scope:associate = {
+			add_opinion = {
+				target = root
+				modifier = VIET_opinion_didnt_listen_to_my_advice
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = minor_stress_impact_loss
+		}
+	}
+}
+
+# Associate notices some mistakes in your numbers
+VIETmisc.0436 = {
+	type = character_event
+	title = VIETmisc.0436.t
+	desc = VIETmisc.0436.desc
+	theme = merchant
+	override_background = { reference = study }
+
+	left_portrait = {
+		character = root
+		animation = reading
+	}
+
+	right_portrait = {
+		character = scope:associate
+		animation = personality_greedy
+	}
+
+	trigger = {
+		# Only for merchants
+		government_has_flag = government_is_merchant
+		any_courtier = {
+			is_available_ai_adult = yes
+			# Should be someone who understands this stuff
+			OR = {
+				stewardship >= decent_skill_rating
+				learning >= decent_skill_rating
+				probably_intelligent_trigger = yes				
+			}
+			NOR = {
+				has_trait = shy
+				has_trait = lazy
+				has_trait = content
+			}
+		}
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.2
+			has_trait = impatient
+		}
+		modifier = {
+			add = -0.2
+			has_trait = patient
+		}
+		modifier = {
+			add = 0.2
+			has_trait = arrogant
+		}
+		modifier = {
+			add = -0.2
+			has_trait = humble
+		}
+		modifier = {
+			add = 0.2
+			has_trait = diligent
+		}
+		modifier = {
+			add = -0.2
+			has_trait = lazy
+		}
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = {
+				is_available_ai_adult = yes
+				# Should be someone who understands this stuff
+				OR = {
+					stewardship >= decent_skill_rating
+					learning >= decent_skill_rating
+					probably_intelligent_trigger = yes				
+				}
+				NOR = {
+					has_trait = shy
+					has_trait = lazy
+					has_trait = content
+				}
+			}
+			save_scope_as = associate
+		}
+	}
+
+	option = { # Screw off
+		name = VIETmisc.0436.a
+		progress_towards_rival_effect = {
+			REASON = rival_VIET_rebuffed_assistance
+			CHARACTER = scope:associate
+			OPINION = default_rival_opinion
+		}
+		scope:associate = {
+			add_opinion = {
+				target = root
+				modifier = sadness_opinion
+				opinion = -10
+			}
+		}
+		stress_and_fulfillment_impact = {
+			wrathful = minor_stress_impact_loss
+			arbitrary = miniscule_stress_impact_loss
+			calm = minor_stress_impact_gain
+			patient = minor_stress_impact_gain
+		}
+	}
+
+	option = { # Thank you
+		name = VIETmisc.0436.b
+		progress_towards_friend_effect = {
+			REASON = friend_VIET_accepted_assistance
+			CHARACTER = scope:associate
+			OPINION = default_friend_opinion
+		}
+		scope:associate = {
+			add_opinion = {
+				target = root
+				modifier = friendliness_opinion
+				opinion = 10
+			}
+		}
+		stress_and_fulfillment_impact = {
+			gregarious = minor_stress_impact_loss
+			humble = minor_stress_impact_loss
+			trusting = minor_stress_impact_loss
+			paranoid = miniscule_stress_impact_gain
+			arrogant = minor_stress_impact_gain
+		}
+	}
+
+	option = { # Pray
+		name = VIETmisc.0436.c
+		VIET_medium_piety_gain_effect = yes
+		change_spiritual_fulfillment = minor_spiritual_fulfillment_value
+		stress_and_fulfillment_impact = {
+			zealous = minor_stress_impact_loss
+			humble = miniscule_stress_impact_loss
+			cynical = minor_stress_impact_gain
+			arrogant = miniscule_stress_impact_gain
+		}
+	}
+
+	option = { # It is what it is
+		name = VIETmisc.0436.d
+		add_character_modifier = {
+			modifier = VIET_works_with_ease
+			years = 10
+		}
+		stress_and_fulfillment_impact = {
+			content = minor_stress_impact_loss
+			lazy = miniscule_stress_impact_loss
+			calm = minor_stress_impact_loss
+			ambitious = miniscule_stress_impact_gain
+			wrathful = minor_stress_impact_gain
+		}
+	}
+}
+
+# Ship is lost at sea
+VIETmisc.0437 = {
+	type = character_event
+	title = VIETmisc.0437.t
+	desc = VIETmisc.0437.desc
+	theme = disaster
+	override_background = docks
+
+	left_portrait = {
+		character = root
+		animation = mental_anguish
+	}
+
+	trigger = {
+		# Only for merchants
+		government_has_flag = government_is_merchant
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.2
+			has_trait = lazy
+		}
+		modifier = {
+			add = -0.2
+			has_trait = diligent
+		}
+		modifier = {
+			add = 0.2
+			has_trait = trusting
+		}
+		modifier = {
+			add = -0.2
+			has_trait = paranoid
+		}
+		modifier = {
+			add = 0.2
+			has_trait = impatient
+		}
+		modifier = {
+			add = -0.2
+			has_trait = patient
+		}
+	}
+
+	immediate = {
+		play_music_cue = mx_cue_stress
+		remove_short_term_gold = { VIET_money_loss_event_value_min VIET_money_loss_event_value_max }
+	}
+
+	option = { # Thankfully you have insurance
+		name = VIETmisc.0437.a
+		add_gold = VIET_money_loss_event_value_min
+		stress_impact = {
+			base = miniscule_stress_impact_gain
+			greedy = minor_stress_impact_gain
+			ambitious = miniscule_stress_impact_gain
+			diligent = miniscule_stress_impact_gain
+		}
+	}
+
+	option = { # Oh no
+		name = VIETmisc.0437.b
+		stress_impact = {
+			base = minor_stress_impact_gain
+			greedy = medium_stress_impact_gain
+			ambitious = minor_stress_impact_gain
+			diligent = minor_stress_impact_gain
+		}
+	}
+}
+
+# Caravaneers discover a stash of treasure and bring it to you
+VIETmisc.0438 = {
+	type = character_event
+	title = VIETmisc.0438.t
+	desc = VIETmisc.0438.desc
+	theme = merchant
+	override_background = VIET_background_small_town
+
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+
+	right_portrait = {
+		character = scope:trader
+		animation = personality_forgiving
+	}
+
+	trigger = {
+		# Only for merchants
+		government_has_flag = government_is_merchant
+		any_courtier = {
+			is_available_ai_adult = yes
+			NOR = {
+				has_trait = greedy
+				has_trait = deceitful
+			}
+			OR = {
+				has_trait = generous
+				has_trait = compassionate
+				has_trait = forgiving
+				has_trait = trusting
+				has_trait = honest
+				has_trait = just
+				has_trait = eccentric
+			}
+		}
+		any_trade_route = { count >= 1 }
+	}
+	
+	weight_multiplier = {
+		base = 1
+		modifier = {
+			add = 0.2
+			has_trait = humble
+		}
+		modifier = {
+			add = -0.2
+			has_trait = arrogant
+		}
+		modifier = {
+			add = 0.2
+			has_trait = compassionate
+		}
+		modifier = {
+			add = -0.2
+			has_trait = callous
+		}
+		modifier = {
+			add = 0.2
+			has_trait = generous
+		}
+		modifier = {
+			add = -0.2
+			has_trait = greedy
+		}
+	}
+
+
+	immediate = {
+		random_trade_route = {
+			limit = {
+				gdp_available_trader_route_trigger = yes
+				trader ?= {
+					is_available_ai_adult = yes
+					NOR = {
+						has_trait = greedy
+						has_trait = deceitful
+					}
+					OR = {
+						has_trait = generous
+						has_trait = compassionate
+						has_trait = forgiving
+						has_trait = trusting
+						has_trait = honest
+						has_trait = just
+						has_trait = eccentric
+					}
+				}
+			}
+			save_scope_as = trade_route
+			trader = { save_scope_as = trader }
+		}
+	}
+
+	option = { # Give it to the caravaneers
+		name = VIETmisc.0438.a
+		add_character_modifier = {
+			modifier = VIET_generous_merchant
+			years = 10
+		}
+		scope:trader = {
+			add_opinion = {
+				target = root
+				modifier = kindness_opinion
+				opinion = 15
+			}
+		}
+		house ?= {
+			add_unity_value = {
+				value = minor_unity_gain
+				character = root
+				desc = VIETmisc.0438.a.unity_gain.desc
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+			arbitrary = minor_stress_impact_gain
+			callous = minor_stress_impact_gain
+			arrogant = miniscule_stress_impact_gain
+			humble = miniscule_stress_impact_loss
+			compassionate = minor_stress_impact_loss
+			just = minor_stress_impact_loss
+			generous = medium_stress_impact_loss
+		}
+	}
+
+	option = { # Split the treasure with the trader
+		name = VIETmisc.0438.b
+		add_gold = {
+			value = VIET_money_loss_event_value_min
+			divide = 2
+		}
+		scope:trader = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 5
+			}
+			add_gold = {
+				value = VIET_money_loss_event_value_min
+				divide = 2
+			}
+		}
+	}
+
+	option = { # Keep it all for yourself
+		name = VIETmisc.0438.c
+		add_gold = VIET_money_loss_event_value_min
+		scope:trader = {
+			add_opinion = {
+				target = root
+				modifier = disappointed_opinion
+				opinion = -10
+			}
+		}
+		house ?= {
+			add_unity_value = {
+				value = minor_unity_loss
+				character = root
+				desc = VIETmisc.0438.c.unity_loss.desc
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_loss
+			arbitrary = minor_stress_impact_loss
+			callous = minor_stress_impact_loss
+			arrogant = miniscule_stress_impact_loss
+			humble = miniscule_stress_impact_gain
+			compassionate = minor_stress_impact_gain
+			just = minor_stress_impact_gain
+			generous = medium_stress_impact_gain
+		}
+	}
+}

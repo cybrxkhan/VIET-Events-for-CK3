@@ -66,3 +66,15 @@ VIET_travel_argument_double_diplo_value = {
 	add = scope:traveler_2.diplomacy
 	max = 30
 }
+
+VIET_money_loss_event_value_min = {
+	value = minor_gold_value
+	min = 20
+	max = 50
+}
+
+VIET_money_loss_event_value_max = {
+	value = VIET_money_loss_event_value_min
+	multiply = 3
+	max = 200
+}
