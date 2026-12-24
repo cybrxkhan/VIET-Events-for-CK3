@@ -3694,6 +3694,9 @@ VIETmisc.0429 = {
 		any_courtier = {
 			is_available_ai_adult = yes
 		}
+		NOT = {
+			has_character_modifier = VIET_blessed_merchants_mark
+		}
 	}
 	
 	weight_multiplier = {
@@ -3892,32 +3895,9 @@ VIETmisc.0430 = {
 	}
 
 	immediate = {
-		house ?= {
-			add_house_modifier = {
-				modifier = VIET_blessed_merchants_mark
-				years = 25
-			}
-		}
-		# Notification
-		hidden_effect = {
-			every_house_member = {
-				limit = {
-					is_ai = no
-				}
-				send_interface_toast = {
-					type = send_interface_message_good
-					title = VIETmisc.0430.t
-					left_icon = root
-					show_as_tooltip = {		
-						house ?= {
-							add_house_modifier = {
-								modifier = VIET_blessed_merchants_mark
-								years = 25
-							}
-						}
-					}
-				}
-			}
+		add_character_modifier = {
+			modifier = VIET_blessed_merchants_mark
+			years = 25
 		}
 	}
 
@@ -4060,8 +4040,12 @@ VIETmisc.0432 = {
 		# Only for merchants
 		government_has_flag = government_is_merchant
 		OR = {
-			exists = suzerain
-			exists = domicile.domicile_location.county.holder
+			suzerain ?= {
+				gold >= root.VIET_money_loss_event_value_min
+			}
+			domicile.domicile_location.county.holder ?= {
+				gold >= root.VIET_money_loss_event_value_min
+			}
 		}
 	}
 	
@@ -4117,17 +4101,10 @@ VIETmisc.0432 = {
 
 	option = { # Beg for help
 		name = VIETmisc.0432.a
-		scope:patron = {
-			add_opinion = {
-				target = root
-				modifier = annoyed_opinion
-				opinion = -10
-			}
-		}
 		duel = {
 			skills = { diplomacy stewardship }
 			target = scope:patron
-			50 = { # Failure
+			60 = { # Failure
 				desc = VIETmisc.0432.a.failure
 				compare_modifier = {
 					value = scope:duel_value
@@ -4138,10 +4115,17 @@ VIETmisc.0432 = {
 					type = event_toast_effect_bad
 					left_icon = ROOT
 					title = VIETmisc.0432.a.failure
-					VIET_huge_prestige_loss_effect = yes
+					VIET_massive_prestige_loss_effect = yes
+					scope:patron = {
+						add_opinion = {
+							target = root
+							modifier = disrespect_opinion
+							opinion = -25
+						}
+					}
 				}
 			}
-			50 = { # Success
+			40 = { # Success
 				desc = VIETmisc.0432.a.success
 				compare_modifier = {
 					value = scope:duel_value
@@ -4152,7 +4136,6 @@ VIETmisc.0432 = {
 					type = event_toast_effect_good
 					left_icon = ROOT
 					title = VIETmisc.0432.a.success
-					VIET_huge_prestige_gain_effect = yes
 					scope:patron = {
 						pay_short_term_gold = {
 							target = root
@@ -4444,7 +4427,7 @@ VIETmisc.0434 = {
 		}
 		VIET_massive_prestige_gain_effect = yes
 		progress_towards_rival_effect = {
-			REASON = rival_VIET_fired_from_company
+			REASON = VIET_rival_reason_fired_from_company
 			CHARACTER = scope:associate
 		}
 		scope:associate = {
@@ -4495,7 +4478,7 @@ VIETmisc.0434 = {
 			add_unity_value = {
 				value = minor_unity_loss
 				character = root
-				desc = VIETmisc.0434.a.unity_loss.desc
+				desc = VIETmisc.0434.b.unity_loss.desc
 			}
 		}
 		scope:associate = {
@@ -4522,12 +4505,12 @@ VIETmisc.0434 = {
 			add_unity_value = {
 				value = minor_unity_gain
 				character = root
-				desc = VIETmisc.0434.a.unity_gain.desc
+				desc = VIETmisc.0434.c.unity_gain.desc
 			}
 		}
 		progress_towards_friend_effect = {
 			CHARACTER = scope:associate
-			REASON = friend_VIET_forgave_me_for_a_mistake
+			REASON = VIET_friend_forgave_me_for_a_mistake
 			OPINION = 0
 		}
 		scope:associate = {
@@ -4661,7 +4644,7 @@ VIETmisc.0435 = {
 		}
 		remove_short_term_gold = 60
 		progress_towards_friend_effect = {
-			REASON = friend_VIET_brainstorming_session
+			REASON = VIET_friend_brainstorming_session
 			CHARACTER = scope:associate
 			OPINION = default_friend_opinion
 		}
@@ -4808,7 +4791,7 @@ VIETmisc.0436 = {
 	option = { # Screw off
 		name = VIETmisc.0436.a
 		progress_towards_rival_effect = {
-			REASON = rival_VIET_rebuffed_assistance
+			REASON = VIET_rival_rebuffed_assistance
 			CHARACTER = scope:associate
 			OPINION = default_rival_opinion
 		}
@@ -4830,7 +4813,7 @@ VIETmisc.0436 = {
 	option = { # Thank you
 		name = VIETmisc.0436.b
 		progress_towards_friend_effect = {
-			REASON = friend_VIET_accepted_assistance
+			REASON = VIET_friend_accepted_assistance
 			CHARACTER = scope:associate
 			OPINION = default_friend_opinion
 		}
