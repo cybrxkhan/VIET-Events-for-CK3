@@ -362,6 +362,11 @@ VIET_lucky_horseshoe = {
 	asset = ep1_western_box_small_basic_01_a_entity	
 }
 
+VIET_mortar_and_pestle = {
+	icon = "artifact_VIET_mortar_and_pestle.dds"
+	asset = ep1_western_box_small_basic_01_a_entity	
+}
+
 
 
 

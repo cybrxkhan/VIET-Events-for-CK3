@@ -36,6 +36,7 @@
 # 5061			Strawberries
 # 5062 			Horses
 # 5063 			White
+# 5064 			Generic
 # 
 ############################################################################################################################
 
@@ -10127,6 +10128,352 @@ VIETmisc.5063 = {
 			}
 			custom_tooltip = VIETmisc.5063.info
 		}		
+	}
+
+}
+
+##################################################################
+# GENERIC 5064
+##################################################################
+
+
+# Mortar and Pestle - which purpose will it be for?
+VIETmisc.5064 = {
+	type = character_event
+	title = VIETmisc.5064.t
+	desc = VIETmisc.5064.desc
+	theme = physical_health
+	override_background = gdp_artisan_street
+	
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	
+	right_portrait = {
+		character = scope:merchant
+		animation = merchant_gesturing
+	}
+
+	artifact = { # To display the artifact in the event-window
+        target = scope:VIET_clutter_artifact
+        position = lower_center_portrait
+    }
+
+    weight_multiplier = {
+        base = 1
+		# Reduce spam
+		modifier = {
+			add = -0.9
+			any_character_artifact = {
+				has_variable = VIET_lucky_horseshoe_variable
+			}
+		}
+		modifier = {
+			add = -0.4
+			VIET_has_2_clutter_artifacts_trigger = yes	
+		}
+		modifier = {
+			add = -0.5
+			VIET_has_4_clutter_artifacts_trigger = yes	
+		}
+		modifier = {
+			add = 0.2
+			has_trait = diligent
+		}
+		modifier = {
+			add = -0.2
+			has_trait = lazy
+		}
+		modifier = {
+			add = 0.2
+			has_trait = humble
+		}
+		modifier = {
+			add = -0.2
+			has_trait = arrogant
+		}
+		modifier = {
+			add = 0.2
+			has_trait = brave
+		}
+		modifier = {
+			add = -0.2
+			has_trait = craven
+		}
+    }
+	
+
+	immediate = {
+		hidden_effect_new_object = {
+			create_artifact = {	
+				name = VIET_mortar_and_pestle_name
+				description = VIET_mortar_and_pestle_desc
+				type = VIET_clutter
+				visuals = VIET_mortar_and_pestle
+				quality = 15
+				wealth = 15
+				modifier = artifact_VIET_mortar_and_pestle_modifier
+				max_durability = 40
+				save_scope_as = VIET_clutter_artifact
+				history = {
+					type = created_before_history
+				}
+			}
+			scope:VIET_clutter_artifact = {
+				set_variable = VIET_mortar_and_pestle_variable
+			}
+		}
+	}
+	
+	# Medicinal
+	option = {
+		name = VIETmisc.5064.a	
+		trigger = {
+			OR = {
+				is_ai = no
+				gold >= 50
+			}
+		}
+		remove_short_term_gold = 50
+		scope:VIET_clutter_artifact = {
+			show_as_tooltip = {
+				set_owner = {
+					target = root
+				}				
+			}
+			hidden_effect = {
+				set_artifact_name = VIET_mortar_and_pestle_medicinal_name
+				set_artifact_description = VIET_mortar_and_pestle_medicinal_desc
+				# Gain a health bonus
+				random_list = {
+					10 = { add_artifact_modifier = artifact_health_gain_1_modifier }
+					10 = { add_artifact_modifier = artifact_health_gain_2_modifier }
+					10 = { add_artifact_modifier = artifact_health_gain_3_modifier }
+					10 = { add_artifact_modifier = artifact_health_gain_4_modifier }
+					10 = { add_artifact_modifier = artifact_negate_health_penalty_add_1_modifier }
+					10 = { add_artifact_modifier = artifact_negate_health_penalty_add_2_modifier }
+					10 = { add_artifact_modifier = artifact_negate_health_penalty_add_3_modifier }
+					10 = { add_artifact_modifier = artifact_negate_health_penalty_add_4_modifier }
+				}
+				# Epidemic Resistance			
+				random_list = {
+					10 = { add_artifact_modifier = artifact_epidemic_resistance_1_modifier }
+					10 = { add_artifact_modifier = artifact_epidemic_resistance_3_modifier }
+					10 = { add_artifact_modifier = artifact_epidemic_resistance_4_modifier }
+				}					
+				# Chance of an additional bonus			
+				random_list = {
+					50 = { }
+					10 = { add_artifact_modifier = artifact_life_expectancy_1_modifier }
+					10 = { add_artifact_modifier = artifact_life_expectancy_3_modifier }
+					10 = { add_artifact_modifier = artifact_negate_withering_mind_1_modifier }
+					10 = { add_artifact_modifier = artifact_stress_gain_1_modifier }
+					10 = { add_artifact_modifier = artifact_stress_gain_2_modifier }
+				}					
+			}
+		}
+		custom_tooltip = VIETmisc.5064.a
+		custom_tooltip = VIET_artifact_limit_warning
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+			paranoid = minor_stress_impact_loss
+			greedy = minor_stress_impact_gain
+			arrogant = minor_stress_impact_gain
+		}
+	}
+	
+	# Scribal
+	option = {
+		name = VIETmisc.5064.b	
+		trigger = {
+			OR = {
+				is_ai = no
+				gold >= 50
+			}
+		}
+		remove_short_term_gold = 50
+		scope:VIET_clutter_artifact = {
+			show_as_tooltip = {
+				set_owner = {
+					target = root
+				}				
+			}
+			hidden_effect = {
+				set_artifact_name = VIET_mortar_and_pestle_scribal_name
+				set_artifact_description = VIET_mortar_and_pestle_scribal_desc
+				# Gain either two of three of a diplomacy, stewardship, or learning bonus
+				random_list = {					
+					pick = 2
+					unique = yes
+					10 = {
+						random_list = {
+							10 = { add_artifact_modifier = artifact_learning_1_modifier }
+							10 = { add_artifact_modifier = artifact_learning_2_modifier }
+							10 = { add_artifact_modifier = artifact_learning_3_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_learning_lifestyle_xp_1_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_learning_lifestyle_xp_2_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_learning_lifestyle_xp_3_modifier }
+						}
+					}
+					10 = {
+						random_list = {
+							10 = { add_artifact_modifier = artifact_stewardship_1_modifier }
+							10 = { add_artifact_modifier = artifact_stewardship_2_modifier }
+							10 = { add_artifact_modifier = artifact_stewardship_3_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_1_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_2_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_3_modifier }
+						}
+					}
+					10 = {
+						random_list = {
+							10 = { add_artifact_modifier = artifact_diplomacy_1_modifier }
+							10 = { add_artifact_modifier = artifact_diplomacy_2_modifier }
+							10 = { add_artifact_modifier = artifact_diplomacy_3_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_diplomacy_lifestyle_xp_1_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_diplomacy_lifestyle_xp_2_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_diplomacy_lifestyle_xp_3_modifier }
+						}
+					}
+				}				
+				# Chance of an additional bonus			
+				random_list = {
+					80 = { }
+					10 = { add_artifact_modifier = artifact_legitimacy_gain_mult_2_modifier }
+					10 = { add_artifact_modifier = artifact_legitimacy_gain_mult_3_modifier }
+					10 = { add_artifact_modifier = artifact_legitimacy_loss_mult_2_modifier }
+					10 = { add_artifact_modifier = artifact_legitimacy_loss_mult_3_modifier }
+					10 = { add_artifact_modifier = artifact_poetry_2_modifier }
+					10 = { add_artifact_modifier = artifact_parochial_tax_contribution_mult_1_modifier }
+					10 = { add_artifact_modifier = artifact_parochial_tax_contribution_mult_2_modifier }
+					10 = { add_artifact_modifier = artifact_vassal_tax_contribution_mult_2_modifier }
+				}					
+			}
+		}
+		custom_tooltip = VIETmisc.5064.b
+		custom_tooltip = VIET_artifact_limit_warning
+		stress_and_fulfillment_impact = {
+			diligent = minor_stress_impact_loss
+			ambitious = minor_stress_impact_loss
+			greedy = minor_stress_impact_gain
+			lazy = minor_stress_impact_gain
+		}
+	}
+	
+	# Culinary
+	option = {
+		name = VIETmisc.5064.c	
+		trigger = {
+			OR = {
+				is_ai = no
+				gold >= 50
+			}
+		}
+		remove_short_term_gold = 50
+		scope:VIET_clutter_artifact = {
+			show_as_tooltip = {
+				set_owner = {
+					target = root
+				}				
+			}
+			hidden_effect = {
+				set_artifact_name = VIET_mortar_and_pestle_culinary_name
+				set_artifact_description = VIET_mortar_and_pestle_culinary_desc
+				# Gain either two of three of a court, intrigue, or personal scheme related bonus
+				random_list = {					
+					pick = 2
+					unique = yes
+					10 = {
+						random_list = {
+							10 = { add_artifact_modifier = artifact_court_grandeur_baseline_add_1_modifier }
+							10 = { add_artifact_modifier = artifact_court_grandeur_baseline_add_2_modifier }
+							10 = { add_artifact_modifier = artifact_court_grandeur_baseline_add_3_modifier }
+							10 = { add_artifact_modifier = artifact_courtier_and_guest_opinion_1_modifier }
+							10 = { add_artifact_modifier = artifact_courtier_and_guest_opinion_2_modifier }
+							10 = { add_artifact_modifier = artifact_courtier_and_guest_opinion_3_modifier }
+							10 = { add_artifact_modifier = artifact_courtier_and_guest_opinion_4_modifier }
+							10 = { add_artifact_modifier = artifact_courtier_and_guest_opinion_5_modifier }
+							10 = { add_artifact_modifier = artifact_courtly_vassal_opinion_1_modifier }
+							10 = { add_artifact_modifier = artifact_courtly_vassal_opinion_2_modifier }
+							10 = { add_artifact_modifier = artifact_courtly_vassal_opinion_3_modifier }
+						}
+					}
+					10 = {
+						random_list = {
+							10 = { add_artifact_modifier = artifact_intrigue_1_modifier }
+							10 = { add_artifact_modifier = artifact_intrigue_2_modifier }
+							10 = { add_artifact_modifier = artifact_intrigue_3_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_1_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_2_modifier }
+							10 = { add_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_3_modifier }
+							10 = { add_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_1_modifier }
+							10 = { add_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_2_modifier }
+							10 = { add_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_3_modifier }
+							10 = { add_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_4_modifier }
+							10 = { add_artifact_modifier = artifact_owned_hostile_scheme_success_chance_add_5_modifier }
+							10 = { add_artifact_modifier = artifact_hostile_scheme_phase_duration_add_2_modifier }
+							10 = { add_artifact_modifier = artifact_hostile_scheme_phase_duration_add_4_modifier }
+							10 = { add_artifact_modifier = artifact_hostile_scheme_phase_duration_add_6_modifier }
+							10 = { add_artifact_modifier = artifact_scheme_resistance_add_1_modifier }
+							10 = { add_artifact_modifier = artifact_scheme_resistance_add_2_modifier }
+							10 = { add_artifact_modifier = artifact_scheme_resistance_add_3_modifier }
+						}
+					}
+					10 = {
+						random_list = {
+							10 = { add_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_1_modifier }
+							10 = { add_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_2_modifier }
+							10 = { add_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_3_modifier }
+							10 = { add_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_4_modifier }
+							10 = { add_artifact_modifier = artifact_owned_personal_scheme_success_chance_add_5_modifier }
+							10 = { add_artifact_modifier = artifact_personal_scheme_phase_duration_add_1_modifier }
+							10 = { add_artifact_modifier = artifact_personal_scheme_phase_duration_add_2_modifier }
+							10 = { add_artifact_modifier = artifact_personal_scheme_phase_duration_add_3_modifier }
+							10 = { add_artifact_modifier = artifact_personal_scheme_phase_duration_add_4_modifier }
+							10 = { add_artifact_modifier = artifact_personal_scheme_phase_duration_add_5_modifier }
+							10 = { add_artifact_modifier = artifact_befriend_scheme_phase_duration_add_1_modifier }
+							10 = { add_artifact_modifier = artifact_befriend_scheme_phase_duration_add_2_modifier }
+							10 = { add_artifact_modifier = artifact_courting_scheme_phase_duration_add_1_modifier }
+							10 = { add_artifact_modifier = artifact_courting_scheme_phase_duration_add_1_modifier }
+							10 = { add_artifact_modifier = artifact_seduce_scheme_phase_duration_add_1_modifier }
+							10 = { add_artifact_modifier = artifact_seduce_scheme_phase_duration_add_2_modifier }
+						}
+					}
+				}
+				# Chance of an additional bonus			
+				random_list = {
+					90 = { }
+					10 = { add_artifact_modifier = artifact_stress_gain_1_modifier }
+					10 = { add_artifact_modifier = artifact_stress_gain_2_modifier }
+					10 = { add_artifact_modifier = artifact_monthly_prestige_mult_1_modifier }
+					10 = { add_artifact_modifier = artifact_monthly_prestige_1_modifier }
+					10 = { add_artifact_modifier = artifact_monthly_prestige_2_modifier }
+					10 = { add_artifact_modifier = artifact_attraction_opinion_1_modifier }
+					10 = { add_artifact_modifier = artifact_attraction_opinion_2_modifier }
+					10 = { add_artifact_modifier = artifact_travel_safety_1 }
+					10 = { add_artifact_modifier = artifact_travel_safety_2 }
+				}					
+			}
+		}
+		custom_tooltip = VIETmisc.5064.c
+		custom_tooltip = VIET_artifact_limit_warning
+		stress_and_fulfillment_impact = {
+			gluttonous = minor_stress_impact_loss
+			gregarious = minor_stress_impact_loss
+			greedy = minor_stress_impact_gain
+			shy = minor_stress_impact_gain
+		}
+	}
+	
+	option = {
+		name = VIETmisc.5064.d
+		hidden_effect = {
+			destroy_artifact = scope:VIET_clutter_artifact
+		}
+		stress_and_fulfillment_impact = {
+			ambitious = miniscule_stress_impact_gain
+		}
 	}
 
 }
