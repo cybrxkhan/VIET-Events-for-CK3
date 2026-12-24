@@ -10166,7 +10166,7 @@ VIETmisc.5064 = {
 		modifier = {
 			add = -0.9
 			any_character_artifact = {
-				has_variable = VIET_lucky_horseshoe_variable
+				has_variable = VIET_mortar_and_pestle_variable
 			}
 		}
 		modifier = {
@@ -10213,7 +10213,7 @@ VIETmisc.5064 = {
 				visuals = VIET_mortar_and_pestle
 				quality = 15
 				wealth = 15
-				modifier = artifact_VIET_mortar_and_pestle_modifier
+				modifier = artifact_placeholder_modifier
 				max_durability = 40
 				save_scope_as = VIET_clutter_artifact
 				history = {
@@ -10222,6 +10222,14 @@ VIETmisc.5064 = {
 			}
 			scope:VIET_clutter_artifact = {
 				set_variable = VIET_mortar_and_pestle_variable
+				remove_artifact_modifier = artifact_placeholder_modifier
+				random_list = {
+					10 = { add_artifact_modifier = artifact_monthly_lifestyle_xp_miniscule_modifier }
+					10 = { add_artifact_modifier = artifact_monthly_lifestyle_xp_0_5_modifier }
+					10 = { add_artifact_modifier = artifact_monthly_stewardship_lifestyle_xp_1_modifier }
+					10 = { add_artifact_modifier = artifact_monthly_intrigue_lifestyle_xp_1_modifier }
+					10 = { add_artifact_modifier = artifact_monthly_learning_lifestyle_xp_1_modifier }
+				}
 			}
 		}
 	}

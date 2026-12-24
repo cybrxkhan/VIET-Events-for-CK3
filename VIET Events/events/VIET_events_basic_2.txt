@@ -3892,10 +3892,33 @@ VIETmisc.0430 = {
 	}
 
 	immediate = {
-		add_character_modifier = {
-			modifier = VIET_blessed_merchants_mark
-			years = 25
-		}		
+		house ?= {
+			add_house_modifier = {
+				modifier = VIET_blessed_merchants_mark
+				years = 25
+			}
+		}
+		# Notification
+		hidden_effect = {
+			every_house_member = {
+				limit = {
+					is_ai = no
+				}
+				send_interface_toast = {
+					type = send_interface_message_good
+					title = VIETmisc.0430.t
+					left_icon = root
+					show_as_tooltip = {		
+						house ?= {
+							add_house_modifier = {
+								modifier = VIET_blessed_merchants_mark
+								years = 25
+							}
+						}
+					}
+				}
+			}
+		}
 	}
 
 	option = { # God approves of this business
@@ -4272,7 +4295,7 @@ VIETmisc.0433 = {
 					left_icon = root
 					VIET_huge_prestige_loss_effect = yes
 					add_character_modifier = {
-						modifier = VIET_failed_labor_negotiation_modifier
+						modifier = VIET_laborers_quit
 						years = 10
 					}
 					house ?= {
@@ -4522,6 +4545,31 @@ VIETmisc.0434 = {
 			greedy = minor_stress_impact_gain
 		}
 	}
+
+	after = {
+		random_list = {
+			50 = {
+				show_chance = no
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					left_icon = scope:associate
+					title = VIETmisc.0434.toast.bad
+					add_character_modifier = {
+						modifier = VIET_leaked_business_secrets
+						years = 10
+					}
+				}
+			}
+			50 = {
+				show_chance = no
+				send_interface_toast = {
+					type = event_toast_effect_neutral
+					left_icon = scope:associate
+					title = VIETmisc.0434.toast.neutral
+				}				
+			}
+		}
+	}
 }
 
 # Associate proposes you change your company's standard makeup style
@@ -4624,7 +4672,7 @@ VIETmisc.0435 = {
 				opinion = 20
 			}
 		}
-		house = {
+		house ?= {
 			add_house_modifier = {
 				modifier = VIET_very_beautiful_company
 				years = 10

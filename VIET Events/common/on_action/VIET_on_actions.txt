@@ -537,6 +537,11 @@ VIET_events_yearly_pulse = {
 		
 		# Generic
 		100 = VIETmisc.0428		# Feeling introspective and small in the universe
+
+		# Merchant
+		100 = VIETmisc.0431		# Dream of coins flying around
+		100 = VIETmisc.0436		# Associate notices some mistakes in your numbers
+		100 = VIETmisc.0439		# A priest asks a merchant for donations
 	}
 }
 
@@ -992,6 +997,13 @@ VIET_events_tri_yearly_pulse = {
 		# Generic
 		100 = VIETmisc.0426		# Physician speaks of the benefits of goat milk
 
+		# Merchant
+		100 = VIETmisc.0429		# People think your merchant's mark is tacky
+		100 = VIETmisc.0432		# Warehouses catch on fire
+		100 = VIETmisc.0433		# Laborers threaten to quit if you don't raise their wages
+		100 = VIETmisc.0434		# Associate leaks business secrets at a tavern
+		100 = VIETmisc.0437		# Ship is lost at sea
+
 	}
 }
 
@@ -1298,6 +1310,11 @@ VIET_events_five_yearly_pulse = {
 		
 		# Generic
 		100 = VIETmisc.0427		# Priests ask for donations to fund foundling wheels
+		
+		# Merchant
+		100 = VIETmisc.0430		# Supposedly your merchant's mark is religiously lucky
+		100 = VIETmisc.0435		# Associate proposes you change your company's standard makeup style
+		100 = VIETmisc.0438		# Caravaneers discover a stash of treasure and bring it to you
 
 	}
 }
@@ -1981,8 +1998,10 @@ VIET_events_common_artifact_pulse = {
 		100 = VIETmisc.5057		# Fire Striker - Smith offers to sell you one of his fire strikers
 		# Fire
 		100 = VIETmisc.5062		# Lucky Horseshoe - get your blacksmith?
+		# Generic
+		100 = VIETmisc.5064		# Mortar and Pestle - which purpose will it be for?
 		
-		# 34
+		# 35
     }
 }
 
