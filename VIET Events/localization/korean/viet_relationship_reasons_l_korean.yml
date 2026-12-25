@@ -6,3 +6,8 @@
  VIET_travel_chat_reason:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] had a wonderful, deep conversation while [traveling|E]."
  VIET_natural_philosophy_interest:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] had an enjoyable, intellectual conversation about natural philosophy."
  VIET_lover_reason_intellectual_interest:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] fell in love thanks to bonding affectionately over shared intellectual interests."
+ VIET_rival_reason_fired_from_company:0 "[CHARACTER.GetShortUIName|U] fired [TARGET_CHARACTER.GetShortUIName] from the company."
+ VIET_rival_rebuffed_assistance:0 "[CHARACTER.GetShortUIName|U] rebuffed [TARGET_CHARACTER.GetShortUINamePossessive] assistance."
+ VIET_friend_forgave_me_for_a_mistake:0 "[CHARACTER.GetShortUIName|U] forgave [TARGET_CHARACTER.GetShortUIName] for making a big mistake."
+ VIET_friend_brainstorming_session:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] had a great brainstorming session."
+ VIET_friend_accepted_assistance:0 "[CHARACTER.GetShortUIName|U] accepted assistance from [TARGET_CHARACTER.GetShortUIName]."

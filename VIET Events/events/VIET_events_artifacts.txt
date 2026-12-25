@@ -10222,6 +10222,7 @@ VIETmisc.5064 = {
 			}
 			scope:VIET_clutter_artifact = {
 				set_variable = VIET_mortar_and_pestle_variable
+				set_artifact_feature_group = generic_material_earthware
 				remove_artifact_modifier = artifact_placeholder_modifier
 				random_list = {
 					10 = { add_artifact_modifier = artifact_monthly_lifestyle_xp_miniscule_modifier }
@@ -10281,13 +10282,16 @@ VIETmisc.5064 = {
 				}					
 			}
 		}
-		custom_tooltip = VIETmisc.5064.a
+		custom_tooltip = VIETmisc.5064.a.tooltip
 		custom_tooltip = VIET_artifact_limit_warning
 		stress_and_fulfillment_impact = {
 			diligent = minor_stress_impact_loss
 			paranoid = minor_stress_impact_loss
 			greedy = minor_stress_impact_gain
 			arrogant = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
 		}
 	}
 	
@@ -10359,13 +10363,16 @@ VIETmisc.5064 = {
 				}					
 			}
 		}
-		custom_tooltip = VIETmisc.5064.b
+		custom_tooltip = VIETmisc.5064.b.tooltip
 		custom_tooltip = VIET_artifact_limit_warning
 		stress_and_fulfillment_impact = {
 			diligent = minor_stress_impact_loss
 			ambitious = minor_stress_impact_loss
 			greedy = minor_stress_impact_gain
 			lazy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
 		}
 	}
 	
@@ -10464,13 +10471,16 @@ VIETmisc.5064 = {
 				}					
 			}
 		}
-		custom_tooltip = VIETmisc.5064.c
+		custom_tooltip = VIETmisc.5064.c.tooltip
 		custom_tooltip = VIET_artifact_limit_warning
 		stress_and_fulfillment_impact = {
 			gluttonous = minor_stress_impact_loss
 			gregarious = minor_stress_impact_loss
 			greedy = minor_stress_impact_gain
 			shy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 25
 		}
 	}
 	
@@ -10481,6 +10491,9 @@ VIETmisc.5064 = {
 		}
 		stress_and_fulfillment_impact = {
 			ambitious = miniscule_stress_impact_gain
+		}
+		ai_chance = {
+			base = 75
 		}
 	}
 

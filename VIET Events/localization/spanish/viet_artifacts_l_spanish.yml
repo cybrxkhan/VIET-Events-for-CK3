@@ -154,7 +154,17 @@ VIET_horse_armor_desc:0 "Elegante y duradera, bella y resistente, esta armadura 
 VIET_lucky_horseshoe_name:0 "Herradura de la suerte"
 VIET_lucky_horseshoe_desc:0 "Esta herradura [ROOT.Char.GetCulture.GetName] es un amuleto de la suerte que resulta especialmente efectivo cuando se coloca encima o junto a una entrada o puerta. Se cree que protege a su dueño de los malos espíritus y la mala fortuna, y le trae buena suerte."
  # Version 1.18.3 Start Here - Note to Translators: please leave this comment here and do not remove it even in your versions of the loc
- # 53 Basic
+ # Version 1.21.1 Start Here - Note to Translators: please leave this comment here and do not remove it even in your versions of the loc
+ VIET_mortar_and_pestle_name:0 "Mortar and Pestle"
+ VIET_mortar_and_pestle_desc:0 "This finely crafted mortar and pestle is made out of [VIET_clutter_artifact.GetFeatureText( 'generic_material_earthware' )]. Though simple, it is an essential tool for crushing or grinding various substances into a paste or powder."
+ VIET_mortar_and_pestle_medicinal_name:0 "Medicinal $VIET_mortar_and_pestle_name$"
+ VIET_mortar_and_pestle_medicinal_desc:0 "$VIET_mortar_and_pestle_desc$ This one in particular is mainly used by herbalists and physicians to prepare medicinal concoctions."
+ VIET_mortar_and_pestle_scribal_name:0 "Scribal $VIET_mortar_and_pestle_name$"
+ VIET_mortar_and_pestle_scribal_desc:0 "$VIET_mortar_and_pestle_desc$ This one in particular is mainly used by scribes and artists to prepare ink and pigments for writing and illustration."
+ VIET_mortar_and_pestle_culinary_name:0 "Culinary $VIET_mortar_and_pestle_name$"
+ VIET_mortar_and_pestle_culinary_desc:0 "$VIET_mortar_and_pestle_desc$ This one in particular is mainly used by cooks in the kitchen. A mortar and pestle of good quality can make the difference between an average meal and an amazing one!"
+ # Version 1.21.2 Start Here - Note to Translators: please leave this comment here and do not remove it even in your versions of the loc
+ # 54 Basic
 
  # RECIPE ARTIFACTS
  VIET_recipe_baklava_name:0 "Receta de baklava"

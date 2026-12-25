@@ -4676,7 +4676,7 @@ VIETmisc.0435 = {
 			}
 		}
 		remove_short_term_gold = 30
-		house = {
+		house ?= {
 			add_house_modifier = {
 				modifier = VIET_beautiful_company
 				years = 10
