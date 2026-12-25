@@ -410,7 +410,7 @@ VIET_efficient_time = {
 }
 VIET_caring_leader = {
 	icon = county_modifier_control_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 VIET_noontime_sun_headache = {
 	icon = stress_negative
@@ -512,7 +512,7 @@ VIET_house_fire_safety_measures = {
 VIET_dislikes_commoners = {
 	icon = county_modifier_opinion_negative
 	diplomacy = -1
-	popular_opinion_add = -15
+	popular_opinion_add = -5
 }
 VIET_friend_of_beggars = {
 	icon = social_positive
@@ -752,7 +752,7 @@ VIET_impressed_medical_skills = {
 }
 VIET_notorious_jailbreak = {
 	icon = prison_negative
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 	monthly_prestige_gain_mult = -0.1
 }
 VIET_loves_cute_maids = {
@@ -762,7 +762,7 @@ VIET_loves_cute_maids = {
 }
 VIET_reduce_construction_noise = {
 	icon = county_modifier_prosperity_negative
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 	build_speed = 0.1
 	monthly_dread = 0.1
 }
@@ -861,16 +861,16 @@ VIET_friendly_ghost_stalker = {
 }
 VIET_let_necrophiliac_go = {
 	icon = dread_negative
-	popular_opinion_add = -15
+	popular_opinion_add = -5
 }
 VIET_executed_necrophiliac = {
 	icon = dread_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 	monthly_dread = 0.2
 }
 VIET_imprisoned_necrophiliac = {
 	icon = prison_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 	monthly_prestige = 0.1
 }
 VIET_heartless_towards_servants = {
@@ -898,12 +898,12 @@ VIET_servants_death_love_lesson = {
 # }
 VIET_scooby_doo_villain_let_go = {
 	icon = county_modifier_opinion_negative
-	popular_opinion_add = -15
+	popular_opinion_add = -5
 	monthly_prestige = -0.3
 }
 VIET_scooby_doo_villain_punisher = {
 	icon = county_modifier_opinion_positive
-	popular_opinion_add = 15
+	popular_opinion_add = 5
 	monthly_prestige = 0.3
 }
 VIET_haunted_house_curse = {
@@ -1156,7 +1156,7 @@ VIET_remembering_childhood_love = {
 }
 VIET_rewarded_oblivion_guard = {
 	icon = martial_positive
-	popular_opinion_add = 30
+	popular_opinion_add = 5
 	monthly_prestige = 0.1
 }
 VIET_comforted_heartbroken_lad = {
@@ -1169,7 +1169,7 @@ VIET_chinese_rumors = {
 }
 VIET_girl_power = {
 	icon = social_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 VIET_sexist_against_women = {
 	icon = social_negative
@@ -1183,7 +1183,7 @@ VIET_nerd_hates_sports = {
 }
 VIET_female_rumors_bodyguards = {
 	icon = love_negative
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 }
 VIET_lack_of_good_sleep = {
 	icon = stress_negative
@@ -1244,7 +1244,7 @@ VIET_trinkets_odds_and_ends = {
 VIET_abandoned_a_baby = {
 	icon = social_negative
 	monthly_dread = 0.2
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 	general_opinion = -10
 }
 # VIET_abaonded_as_a_child = {
@@ -1260,7 +1260,7 @@ VIET_hired_new_dutiful_servants = {
 VIET_saved_abandoned_baby = {
 	icon = social_positive
 	monthly_piety = 0.2
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 	general_opinion = 10
 }
 VIET_horehound_tea = {
@@ -1335,7 +1335,7 @@ VIET_hurt_kids_no_witness = {
 VIET_hurt_kids_witnesses = {
 	icon = dread_negative
 	general_opinion = -5
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 	monthly_dread = 0.3
 	monthly_piety = -0.1
 }
@@ -1358,7 +1358,7 @@ VIET_hired_beggar_servant = {
 VIET_taught_locals_martial_arts = {
 	icon = prowess_positive
 	monthly_prestige = 0.2
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 VIET_learned_martial_arts_from_local = {
 	icon = prowess_positive
@@ -1373,7 +1373,7 @@ VIET_bullies_servants = {
 VIET_almshouse_donation = {
 	icon = piety_positive
 	monthly_piety = 0.3
-	popular_opinion_add = 15
+	popular_opinion_add = 10
 }
 VIET_new_ornamental_bushes = {
 	icon = grandeur_positive
@@ -1504,19 +1504,19 @@ VIET_servant_hostage_countdown = {
 }
 VIET_ransomed_servants = {
 	icon = stewardship_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 	monthly_piety = 0.3
 }
 VIET_let_servants_die = {
 	icon = prowess_negative
 	general_opinion = -5
-	popular_opinion_add = -20
+	popular_opinion_add = -5
 	monthly_piety = -0.5
 }
 VIET_partly_successful_rescue_of_servants = {
 	icon = prowess_positive
 	general_opinion = 5
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 	monthly_piety = 0.3
 }
 VIET_servants_die_not_fault = {
@@ -1530,20 +1530,20 @@ VIET_failed_to_rescue_servants = {
 VIET_rescued_servants_success = {
 	icon = prowess_positive
 	general_opinion = 5
-	popular_opinion_add = 30
+	popular_opinion_add = 10
 	monthly_piety = 0.3
 	monthly_prestige = 0.3
 }
 VIET_kidnapped_servants_defect = {
 	icon = county_modifier_control_negative
 	intrigue = -1
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 	monthly_prestige = -0.3
 }
 VIET_kidnapped_servants_killed = {
 	icon = prowess_negative
 	general_opinion = -5
-	popular_opinion_add = -30
+	popular_opinion_add = -10
 	monthly_prestige = -0.4
 }
 VIET_brilliant_servant = {
@@ -1591,11 +1591,11 @@ VIET_inspired_by_historical_heroes = {
 }
 VIET_refused_cat_lady_issue = {
 	icon = cat_negative
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 }
 VIET_did_something_cat_lady_issue = {
 	icon = cat_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 VIET_hearing_foreign_tall_tales = {
 	icon = compass_positive
@@ -1812,7 +1812,7 @@ VIET_read_sequel = {
 }
 VIET_wrongful_execution = {
 	icon = dread_negative
-	popular_opinion_add = -20
+	popular_opinion_add = -10
 	general_opinion = -5
 	monthly_dread = 0.1
 }
@@ -1883,7 +1883,7 @@ VIET_bought_hinny = {
 }
 VIET_charitable_to_struggling_peasant = {
 	icon = social_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 	monthly_piety = 0.2
 }
 VIET_encountered_a_honey_badger = {
@@ -1918,13 +1918,13 @@ VIET_learning_about_birds = {
 }
 VIET_protected_sacred_nilgai = {
 	icon = piety_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 	monthly_piety = 0.4
 	monthly_prestige = -0.4
 }
 VIET_let_noble_hunt_nilgai = {
 	icon = piety_negative
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 	monthly_piety = -0.4
 	monthly_prestige = 0.4
 }
@@ -2010,7 +2010,7 @@ VIET_bear_attacks = {
 }
 VIET_bear_attacks_ended = {
 	icon = bear_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 VIET_feathered_locusts = {
 	icon = bird_negative
@@ -2026,7 +2026,6 @@ VIET_rooks_here = {
 VIET_culling_rooks = {
 	icon = asatru_raven_positive
 	agricultural_tax_mult = 0.05
-	popular_opinion_add = 10
 }
 VIET_rooks_crows = {
 	icon = asatru_raven_positive
@@ -2140,7 +2139,7 @@ VIET_resolved_peasant_argument = {
 	icon = social_positive
 	monthly_piety = 0.1
 	monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 VIET_charity_to_servant = {
 	icon = family_positive
@@ -2179,7 +2178,7 @@ VIET_realist_mindset = {
 VIET_benevolently_intervened_locals = {
 	icon = family_positive
 	general_opinion = 5
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 	monthly_prestige = 0.05
 	monthly_piety = 0.1
 }
@@ -2250,13 +2249,12 @@ VIET_struggles_skepticism = {
 }
 VIET_murderer_execution = {
 	icon = county_modifier_control_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 VIET_shy_hermit = {
 	icon = piety_positive
 	prosperity_growth_factor = 0.01
 	monthly_control_change_when_below_baseline_add = 0.03
-	popular_opinion_add = 5
 }
 VIET_baklava_nightmare = {
 	icon = treat_negative
@@ -2290,17 +2288,17 @@ VIET_robber_baron = {
 	intrigue = 1
 	monthly_dread = 0.3
 	general_opinion = -10
-	popular_opinion_add = -30
+	popular_opinion_add = -15
 }
 VIET_lenient_robber_baron = {
 	icon = county_modifier_corruption_negative
 	general_opinion = -5
-	popular_opinion_add = -30
+	popular_opinion_add = -10
 }
 VIET_punished_robber_baron = {
 	icon = county_modifier_corruption_positive
 	monthly_prestige = 0.15
-	popular_opinion_add = 30
+	popular_opinion_add = 10
 }
 VIET_improper_court_behavior = {
 	icon = social_negative
@@ -2362,22 +2360,22 @@ VIET_obedient_child = {
 VIET_caught_corrupt_official = {
 	icon = dread_positive
 	monthly_prestige = 0.2
-	popular_opinion_add = 30
+	popular_opinion_add = 10
 	general_opinion = 5
 }
 VIET_didnt_punish_corrupt_official = {
 	icon = dread_negative
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 	general_opinion = -5
 }
 VIET_punished_corrupt_official = {
 	icon = dread_positive
-	popular_opinion_add = 30
+	popular_opinion_add = 10
 	general_opinion = 5
 }
 VIET_strict_towards_servants = {
 	icon = dread_negative
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 }
 VIET_ominous_incidents_at_court = {
 	icon = magic_negative
@@ -2386,31 +2384,31 @@ VIET_ominous_incidents_at_court = {
 VIET_rumors_bad_courtier = {
 	icon = social_negative
 	diplomacy = -1
-	popular_opinion_add = -25
+	popular_opinion_add = -10
 }
 VIET_rumors_good_courtier = {
 	icon = social_positive
 	diplomacy = 1
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 VIET_songs_good_courtier = {
 	icon = letter_positive
 	diplomacy = 2
-	popular_opinion_add = 30
+	popular_opinion_add = 10
 }
 VIET_nasty_rumors = {
 	icon = social_negative
 	diplomacy = -1
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 }
 VIET_attacked_peasant_leader = {
 	icon = blood_negative
 	diplomacy = -1
-	popular_opinion_add = -30
+	popular_opinion_add = -10
 }
 VIET_vassals_attacked_peasant = {
 	icon = blood_negative
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 }
 VIET_good_vassal_rumors = {
 	icon = prestige_positive
@@ -2534,7 +2532,7 @@ VIET_famous_beggar_charity_story = {
 	icon = stewardship_positive
 	diplomacy = 1
 	monthly_piety = 0.2
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 VIET_impressed_mathematicians = {
 	icon = learning_positive
@@ -2852,17 +2850,17 @@ VIET_deciphered_ancient_inscription = {
 
 VIET_dismissed_karen = {
 	icon = social_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 
 VIET_listened_to_karen = {
 	icon = social_negative
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 }
 
 VIET_diplomatically_dismissed_karen = {
 	icon = social_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 	monthly_prestige = 0.25
 }
 
@@ -2916,7 +2914,7 @@ VIET_popular_folk_music = {
 
 VIET_popular_folk_music_court = {
 	icon = social_positive
-	popular_opinion_add = 20
+	popular_opinion_add = 10
 	monthly_prestige = 0.3
 	monthly_court_grandeur_change_add = 0.1	
 }
@@ -3172,12 +3170,12 @@ VIET_plant_milk = {
 
 VIET_no_sympathy_servants = {
 	icon = family_negative
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 }
 
 VIET_sympathy_servants = {
 	icon = family_positive	
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 
 # VIET_seductive_mirage = {
@@ -3282,7 +3280,7 @@ VIET_trained_rodents = {
 	icon = rat_mixed
 	intrigue = 1
 	hostile_scheme_phase_duration_add = medium_scheme_phase_duration_malus_value
-	popular_opinion_add = -10
+	monthly_prestige = -0.2
 	legitimacy_gain_mult = -0.05
 }
 
@@ -3404,7 +3402,7 @@ VIET_scorned_beggars = {
 
 VIET_gave_beggars_money = {
 	icon = social_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 
 VIET_chat_about_ruins_while_traveling = {
@@ -3463,14 +3461,14 @@ VIET_stole_from_elder = {
 	icon = family_negative
 	#legitimacy_gain_mult = -0.1
 	general_opinion = -5
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 	monthly_piety_gain_mult = -0.15
 }
 
 VIET_stopped_wooden_road_thieves = {
 	icon = travel_safety_positive
 	monthly_prestige = 0.25
-	popular_opinion_add = 20
+	legitimacy_gain_mult = 0.15
 }
 
 VIET_learning_constellations = {
@@ -3662,7 +3660,7 @@ VIET_obsessed_with_eating_snow = {
 
 VIET_snow_festival_result_county_naughty = {
 	icon = outdoors_positive
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 	prosperity_growth = 0.1
 }
 
@@ -3742,19 +3740,19 @@ VIET_coconut_head_injury = {
 VIET_coconut_injury_supported_courtier = {
 	icon = stress_mixed
 	courtier_and_guest_opinion = 5	
-	popular_opinion_add = -10
+	popular_opinion_add = -5
 }
 
 VIET_coconut_injury_supported_locals = {
 	icon = stress_mixed
 	courtier_and_guest_opinion = -5	
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 
 VIET_coconut_injury_paid_compensation = {
 	icon = stress_positive
 	monthly_prestige = 0.12
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 
 VIET_octopus_military_ideas = {
@@ -4368,7 +4366,7 @@ VIET_drinks_goat_milk = {
 VIET_donated_foundling_wheels = {
 	icon = family_positive
 	monthly_piety = 0.3
-	popular_opinion_add = 10
+	popular_opinion_add = 5
 }
 
 VIET_contemplating_place_in_life = {

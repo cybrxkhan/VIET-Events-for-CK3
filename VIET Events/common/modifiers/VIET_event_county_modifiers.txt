@@ -149,7 +149,6 @@ VIET_trinket_cave_shrine = {
 }
 VIET_beloved_guard_captain = {
 	icon = prowess_positive
-	popular_opinion_add = 30
 	monthly_control_change_when_below_baseline_mult = 0.1
 	levy_reinforcement_rate = 0.1
 }
@@ -162,11 +161,11 @@ VIET_beloved_guard_captain_character = {
 }
 VIET_promoted_beloved_guard_captain = {
 	icon = county_modifier_opinion_positive
-	popular_opinion_add = 30
+	popular_opinion_add = 5
 }
 VIET_ennobled_beloved_guard_captain = {
 	icon = county_modifier_opinion_positive
-	popular_opinion_add = 30
+	popular_opinion_add = 5
 }
 VIET_the_rogues = {
 	icon = mask_negative
