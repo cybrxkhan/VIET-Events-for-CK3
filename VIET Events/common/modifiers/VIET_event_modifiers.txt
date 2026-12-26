@@ -4409,7 +4409,8 @@ VIET_careful_with_money = {
 }
 
 VIET_laborers_quit = {
-	icon = competitiveness_negative
+	icon = competitiveness_mixed
+	monthly_income_mult = 0.05
 	trade_capacity_mult = -0.15
 	trade_competitiveness_mult = -0.15
 }

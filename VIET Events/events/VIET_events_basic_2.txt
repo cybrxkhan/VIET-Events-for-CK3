@@ -3828,7 +3828,7 @@ VIETmisc.0429 = {
 		stress_and_fulfillment_impact = {
 			shy = miniscule_stress_impact_gain
 			craven = miniscule_stress_impact_gain
-			callous = minor_stress_impact_loss
+			arrogant = minor_stress_impact_loss
 			stubborn = medium_stress_impact_loss
 		}
 	}
@@ -4026,7 +4026,7 @@ VIETmisc.0432 = {
 	desc = VIETmisc.0432.desc
 	theme = disaster
 	override_background = gdp_artisan_street
-	override_effect_2d = { reference = smoke }
+	widget = { gui = event_window_widget_vfx_heavy_smoke container = foreground_shader_vfx_container }
 
 	left_portrait = {
 		character = root
@@ -4214,6 +4214,7 @@ VIETmisc.0433 = {
 
 	option = { # Screw them
 		name = VIETmisc.0433.a
+		VIET_massive_prestige_gain_effect = yes
 		add_character_modifier = {
 			modifier = VIET_laborers_quit
 			years = 10
@@ -4228,13 +4229,20 @@ VIETmisc.0433 = {
 		stress_and_fulfillment_impact = {
 			compassionate = minor_stress_impact_gain
 			humble = minor_stress_impact_gain
+			generous = minor_stress_impact_gain
 			forgiving = miniscule_stress_impact_gain
 			calm = miniscule_stress_impact_gain
+			wrathful = minor_stress_impact_loss
+			stubborn = medium_stress_impact_loss
+			vengeful = minor_stress_impact_loss
+			arrogant = minor_stress_impact_loss
+			greedy = minor_stress_impact_loss
+			impatient = miniscule_stress_impact_loss
 		}
 	}
 
 	option = { # Negotiate
-		name = VIETmisc.0432.b
+		name = VIETmisc.0433.b
 		duel = {
 			skill = diplomacy
 			value = decent_skill_rating
@@ -4245,10 +4253,10 @@ VIETmisc.0433 = {
 					multiplier = 1.5
 				}
 				min = 5
-				desc = VIETmisc.0432.b.success
+				desc = VIETmisc.0433.b.success
 				send_interface_toast = {
 					type = event_toast_effect_good
-					title = VIETmisc.0432.b.success
+					title = VIETmisc.0433.b.success
 					left_icon = root
 					VIET_huge_prestige_gain_effect = yes
 					add_character_modifier = {
@@ -4271,10 +4279,10 @@ VIETmisc.0433 = {
 					multiplier = -1.5
 				}
 				min = 5
-				desc = VIETmisc.0432.b.failure
+				desc = VIETmisc.0433.b.failure
 				send_interface_toast = {
 					type = event_toast_effect_bad
-					title = VIETmisc.0432.b.failure
+					title = VIETmisc.0433.b.failure
 					left_icon = root
 					VIET_huge_prestige_loss_effect = yes
 					add_character_modifier = {
@@ -4299,7 +4307,7 @@ VIETmisc.0433 = {
 	}
 
 	option = { # Raise their wages
-		name = VIETmisc.0432.c
+		name = VIETmisc.0433.c
 		add_character_modifier = {
 			modifier = VIET_raised_laborers_wages_modifier
 			years = 10
@@ -4532,6 +4540,7 @@ VIETmisc.0434 = {
 	after = {
 		random_list = {
 			50 = {
+				desc = VIETmisc.0434.toast.bad
 				show_chance = no
 				send_interface_toast = {
 					type = event_toast_effect_bad
@@ -4544,6 +4553,7 @@ VIETmisc.0434 = {
 				}
 			}
 			50 = {
+				desc = VIETmisc.0434.toast.neutral
 				show_chance = no
 				send_interface_toast = {
 					type = event_toast_effect_neutral
@@ -4648,13 +4658,6 @@ VIETmisc.0435 = {
 			CHARACTER = scope:associate
 			OPINION = default_friend_opinion
 		}
-		scope:associate = {
-			add_opinion = {
-				target = root
-				modifier = respect_opinion
-				opinion = 20
-			}
-		}
 		house ?= {
 			add_house_modifier = {
 				modifier = VIET_very_beautiful_company
@@ -4680,6 +4683,13 @@ VIETmisc.0435 = {
 			add_house_modifier = {
 				modifier = VIET_beautiful_company
 				years = 10
+			}
+		}
+		scope:associate = {
+			add_opinion = {
+				target = root
+				modifier = pleased_opinion
+				opinion = 5
 			}
 		}
 		stress_and_fulfillment_impact = {
@@ -4795,13 +4805,6 @@ VIETmisc.0436 = {
 			CHARACTER = scope:associate
 			OPINION = default_rival_opinion
 		}
-		scope:associate = {
-			add_opinion = {
-				target = root
-				modifier = sadness_opinion
-				opinion = -10
-			}
-		}
 		stress_and_fulfillment_impact = {
 			wrathful = minor_stress_impact_loss
 			arbitrary = miniscule_stress_impact_loss
@@ -4817,13 +4820,6 @@ VIETmisc.0436 = {
 			CHARACTER = scope:associate
 			OPINION = default_friend_opinion
 		}
-		scope:associate = {
-			add_opinion = {
-				target = root
-				modifier = friendliness_opinion
-				opinion = 10
-			}
-		}
 		stress_and_fulfillment_impact = {
 			gregarious = minor_stress_impact_loss
 			humble = minor_stress_impact_loss
@@ -4836,7 +4832,7 @@ VIETmisc.0436 = {
 	option = { # Pray
 		name = VIETmisc.0436.c
 		VIET_medium_piety_gain_effect = yes
-		change_spiritual_fulfillment = minor_spiritual_fulfillment_value
+		add_stewardship_lifestyle_xp = medium_lifestyle_xp
 		stress_and_fulfillment_impact = {
 			zealous = minor_stress_impact_loss
 			humble = miniscule_stress_impact_loss
@@ -4877,6 +4873,11 @@ VIETmisc.0437 = {
 	trigger = {
 		# Only for merchants
 		government_has_flag = government_is_merchant
+		domicile.domicile_location.county.duchy = {
+			any_de_jure_county = {
+				is_coastal_county = yes
+			}
+		}
 	}
 	
 	weight_multiplier = {
@@ -4914,6 +4915,13 @@ VIETmisc.0437 = {
 
 	option = { # Thankfully you have insurance
 		name = VIETmisc.0437.a
+		trigger = {
+			stewardship >= decent_skill_rating			
+		}
+		skill = stewardship
+		show_as_unavailable = {
+			stewardship < decent_skill_rating
+		}
 		add_gold = VIET_money_loss_event_value_min
 		stress_impact = {
 			base = miniscule_stress_impact_gain
