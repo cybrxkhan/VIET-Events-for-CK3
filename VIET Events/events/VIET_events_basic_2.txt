@@ -4957,29 +4957,32 @@ VIETmisc.0438 = {
 
 	right_portrait = {
 		character = scope:trader
-		animation = personality_forgiving
+		animation = holding_yoke
+		camera = camera_event_center
 	}
 
 	trigger = {
 		# Only for merchants
 		government_has_flag = government_is_merchant
-		any_courtier = {
-			is_available_ai_adult = yes
-			NOR = {
-				has_trait = greedy
-				has_trait = deceitful
-			}
-			OR = {
-				has_trait = generous
-				has_trait = compassionate
-				has_trait = forgiving
-				has_trait = trusting
-				has_trait = honest
-				has_trait = just
-				has_trait = eccentric
+		any_trade_route = {
+			gdp_available_trader_route_trigger = yes
+			trader ?= {
+				is_available_ai_adult = yes
+				NOR = {
+					has_trait = greedy
+					has_trait = deceitful
+				}
+				OR = {
+					has_trait = generous
+					has_trait = compassionate
+					has_trait = forgiving
+					has_trait = trusting
+					has_trait = honest
+					has_trait = just
+					has_trait = eccentric
+				}
 			}
 		}
-		any_trade_route = { count >= 1 }
 	}
 	
 	weight_multiplier = {
@@ -5134,6 +5137,7 @@ VIETmisc.0439 = {
 	right_portrait = {
 		character = scope:priest
 		animation = prayer_standing
+		hide_info = yes
 	}
 
 	trigger = {
@@ -5171,31 +5175,14 @@ VIETmisc.0439 = {
 
 
 	immediate = {
-		#Get appropriate character
-		random_pool_character = {
-			province = root.location
-			limit = {
-				religion = root.religion
-				is_available_ai_adult = yes
-			}
+		create_character = {
+			template = simple_priest_character_template
+			culture = root.location.culture
+			faith = root.faith
+			rite = root.rite
+			gender_female_chance = root_faith_clergy_gender_female_chance
+			location = root.location
 			save_scope_as = priest
-			add_character_flag = {
-				flag = need_priest_outfit
-			}
-		}
-		if = {
-			limit = {
-				NOT = { exists = scope:priest }
-			}
-			create_character = {
-				template = simple_priest_character_template
-				culture = root.location.culture
-				faith = root.location.faith
-				rite = root.location.rite
-				gender_female_chance = root_faith_clergy_gender_female_chance
-				location = root.location
-				save_scope_as = priest
-			}
 		}
 	}
 
@@ -5276,16 +5263,7 @@ VIETmisc.0439 = {
 
 	after = {
 		scope:priest = {
-			if = {
-				limit = {
-					is_pool_character = no
-				}
-				silent_disappearance_effect = yes
-			}
-			# Remove priest clothes if they aren't one
-			else = {
-				remove_character_flag = need_priest_outfit
-			}
+			silent_disappearance_effect = yes
 		}
 	}	
 }

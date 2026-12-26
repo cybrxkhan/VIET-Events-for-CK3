@@ -2201,7 +2201,7 @@ VIETmisc.0232.c:0 "Можно я тоже останусь послушать в
  VIETmisc.0438.desc:0 "Caravaneers working for [trader.GetTitledFirstName] stumbled on a large stash of treasure while doing their usual rounds on [trade_route.GetName|l].\n\nThe treasure, which appears to have been buried long ago, has been brought before me.\n\n“Credit is due to the caravaneers for not running off with these valuables, and instead telling me about it,” [trader.GetFirstNameNoTooltip] says. “They should be rewarded for their honesty.”"
  VIETmisc.0438.a:0 "The caravaneers can keep most of the treasure."
  VIETmisc.0438.a.unity_gain.desc:0 "generously rewarded our caravaneers for discovering lost treasure"
- VIETmisc.0438.b:0 "Only you and I should split this treasure."
+ VIETmisc.0438.b:0 "You and I should split this treasure."
  VIETmisc.0438.c:0 "This all belongs to me – I mean our company."
  VIETmisc.0438.c.unity_loss.desc:0 "greedily took lost treasure that our caravaneers discovered"
  VIETmisc.0439.t:0 "A Generous Merchant?"

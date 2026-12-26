@@ -10142,8 +10142,8 @@ VIETmisc.5064 = {
 	type = character_event
 	title = VIETmisc.5064.t
 	desc = VIETmisc.5064.desc
-	theme = physical_health
-	override_background = gdp_artisan_street
+	theme = medicine
+	override_background = VIET_background_small_town
 	
 	left_portrait = {
 		character = root
@@ -10152,7 +10152,7 @@ VIETmisc.5064 = {
 	
 	right_portrait = {
 		character = scope:merchant
-		animation = merchant_gesturing
+		animation = merchant_box
 	}
 
 	artifact = { # To display the artifact in the event-window
@@ -10205,10 +10205,19 @@ VIETmisc.5064 = {
 	
 
 	immediate = {
+		hidden_effect = {
+			create_character = {
+				location = root.capital_province
+				template = VIET_traveling_merchant_template_male
+				culture = root.culture
+				faith = root.faith
+				save_scope_as = merchant		
+			}
+		}
 		hidden_effect_new_object = {
 			create_artifact = {	
 				name = VIET_mortar_and_pestle_name
-				description = VIET_mortar_and_pestle_desc
+				description = VIET_mortar_and_pestle_name # Placeholder
 				type = VIET_clutter
 				visuals = VIET_mortar_and_pestle
 				quality = 15
@@ -10223,6 +10232,7 @@ VIETmisc.5064 = {
 			scope:VIET_clutter_artifact = {
 				set_variable = VIET_mortar_and_pestle_variable
 				set_artifact_feature_group = generic_material_earthware
+				set_artifact_description = VIET_mortar_and_pestle_desc
 				remove_artifact_modifier = artifact_placeholder_modifier
 				random_list = {
 					10 = { add_artifact_modifier = artifact_monthly_lifestyle_xp_miniscule_modifier }
@@ -10286,7 +10296,7 @@ VIETmisc.5064 = {
 		custom_tooltip = VIET_artifact_limit_warning
 		stress_and_fulfillment_impact = {
 			diligent = minor_stress_impact_loss
-			paranoid = minor_stress_impact_loss
+			calm = minor_stress_impact_loss
 			greedy = minor_stress_impact_gain
 			arrogant = minor_stress_impact_gain
 		}
@@ -10495,6 +10505,10 @@ VIETmisc.5064 = {
 		ai_chance = {
 			base = 75
 		}
+	}
+
+	after = {
+		scope:merchant ?= { silent_disappearance_effect = yes }
 	}
 
 }
